@@ -103,6 +103,10 @@ name = "swisstable-metadata-filtering"
 version = "0.1.0"
 
 [[package]]
+name = "tinylfu-and-frequency-based-admission"
+version = "0.1.0"
+
+[[package]]
 name = "top-k-portfolio"
 version = "0.1.0"
 
