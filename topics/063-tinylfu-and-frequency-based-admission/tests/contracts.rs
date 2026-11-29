@@ -62,9 +62,11 @@ fn protected_overflow_demotes_oldest() {
         [10, 11, 12, 13, 10, 11, 12].map(|key| cache.access(key)),
         [false, false, false, false, true, true, true]
     );
-    // 13 loses to 10. Repeated 14 hits in the window, then 14 displaces 10.
+    // 10 remains resident after demotion. Its hit demotes 11.
+    assert!(cache.access(10));
+    // 13 loses to 11. Repeated 14 hits in the window, then 14 displaces 11.
     assert_eq!(
-        [14, 14, 14, 15, 10, 11, 12].map(|key| cache.access(key)),
+        [14, 14, 14, 15, 11, 10, 12].map(|key| cache.access(key)),
         [false, true, true, false, false, true, true]
     );
 }
