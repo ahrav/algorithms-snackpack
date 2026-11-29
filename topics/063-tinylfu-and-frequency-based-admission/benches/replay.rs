@@ -7,18 +7,32 @@ use tinylfu_and_frequency_based_admission::{Cache, Policy};
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
-    let policy = match args[1].as_str() {
+    let [
+        _,
+        policy,
+        capacity,
+        width,
+        period,
+        warm_count,
+        trace,
+        optional @ ..,
+    ] = args.as_slice()
+    else {
+        println!("Run benches/run-linux.sh to supply the fixed traces and process schedule.");
+        return;
+    };
+    let policy = match policy.as_str() {
         "lru" => Policy::Lru,
         "tiny" => Policy::Tiny,
         "unaged" => Policy::Unaged,
         "window" => Policy::Window,
         _ => panic!("unknown policy"),
     };
-    let capacity = args[2].parse().unwrap();
-    let width = args[3].parse().unwrap();
-    let period = args[4].parse().unwrap();
-    let warm_count: usize = args[5].parse().unwrap();
-    let keys: Vec<u32> = fs::read_to_string(&args[6])
+    let capacity = capacity.parse().unwrap();
+    let width = width.parse().unwrap();
+    let period = period.parse().unwrap();
+    let warm_count: usize = warm_count.parse().unwrap();
+    let keys: Vec<u32> = fs::read_to_string(trace)
         .unwrap()
         .split_whitespace()
         .map(|key| key.parse().unwrap())
@@ -26,7 +40,7 @@ fn main() {
     let start = Instant::now();
     let mut cache = Cache::new(policy, capacity, width, period);
     let setup = start.elapsed().as_nanos();
-    if args.get(7).is_some_and(|mode| mode == "--audit") {
+    if optional.first().is_some_and(|mode| mode == "--audit") {
         let outcomes: String = keys
             .iter()
             .map(|&key| if cache.access(key) { '1' } else { '0' })
