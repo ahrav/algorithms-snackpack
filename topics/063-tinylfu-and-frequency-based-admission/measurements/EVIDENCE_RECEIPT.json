@@ -1,9 +1,9 @@
 {
-  "source_commit": "7c51ab769492a1e23cc098a2f3d8ffcd6aed08d9",
-  "source_archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-063/20261129/native/source.tar.gz",
-  "source_archive_sha256": "f70737e62b1da9fe22372ceb2b436f8ae629d96b3f7cc4ffe8b38a29c87be543",
-  "source_manifest_sha256": "bb5328136d5464cb2e4c704d8c3c907e2456ed24df3a4580d14bf57f5d338743",
-  "final_test_commit": "c4b5b8a5ccdd265d22f7f3a2bcfac04c498037c5",
+  "source_commit": "c4650f3dc592de47ce1545f97d8bf8eea5cef3ea",
+  "source_archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-063/20261129/native/final/source.tar.gz",
+  "source_archive_sha256": "b89c4e6193d15a4245221408cbb261a3fd2f6c8d556712bb9b42f94c1f56cb03",
+  "source_manifest_sha256": "4da2423a6aae50cd6712bb01d5861f9f238a7e64174ca17f45b7a1b271262302",
+  "final_test_commit": "c4650f3dc592de47ce1545f97d8bf8eea5cef3ea",
   "final_test_sha256": "eb161dacd9f6231368eb3b306932425f21e9e48dc515c6f9416be59893c4d50a",
   "hosts": {
     "arm": {
@@ -14,16 +14,16 @@
       "target_cpu": "native",
       "toolchain": "1.93.0",
       "available_cpus": 64,
-      "raw_archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-063/20261129/native/arm-exact.tar.gz",
-      "raw_archive_sha256": "190bcc58abeaaf9543869cbb101264a0be3f5554af44c11d7d2b4f6569226838",
-      "bytes": 773121,
-      "members": 85,
-      "results_sha256": "8a86096b71982271a30dbdcb00ab512aea5880a62c70ea1545e4341f484a1144",
+      "raw_archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-063/20261129/native/final/arm-exact.tar.gz",
+      "raw_archive_sha256": "625d71036890a1924b82b1ee95d2ff0f5b84dfa6c64226eacf37dd9da42a1c13",
+      "bytes": 773407,
+      "members": 86,
+      "results_sha256": "28f2891970c40f4777b8ddf193b7f3cd9e8cb460e73f6a7828301e10453d9f18",
       "environment_sha256": "82a3d4caa0db084c944b68c99f43da1fb4903d76eb63a9e25e98b082ecfdb631",
       "oracle_output_sha256": "3b82caee40bcee4c3d04d127ece458cdf5bef1ff13ede1f75e4b4476283ce1c8",
-      "binary_sha256": "c718b71830d18013d82945a5f22c2f07dffd1623613128661a071a5ae62886b7",
+      "binary_sha256": "22025250e2a48332d6a3bd42dfa21fcbd06c9f788d91074e0eea21d07b77972e",
       "replay_workspace_sha256": "8a8901c59e60b9ff33addb699ecf47bc86cba1a971357e4b71db2748296c6fde",
-      "final_contracts_log_sha256": "16ada3876129e7ec0a2ab617281353c1d5afa037092aa158d40c467c97694244",
+      "final_contracts_log_sha256": "c0a5deb9fb3c381b63c350af7dbcd7cf63d8339388e55ee68fc3f89346209052",
       "verification": "archive read, source head, trace hashes, counts and contracts checked"
     },
     "x86": {
@@ -34,17 +34,25 @@
       "target_cpu": "native",
       "toolchain": "1.93.0",
       "available_cpus": 192,
-      "raw_archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-063/20261129/native/x86-exact.tar.gz",
-      "raw_archive_sha256": "479451ee499ac85d73603be939827375cdfd2778d39e99f56dc72a37165c8f05",
-      "bytes": 915626,
-      "members": 85,
-      "results_sha256": "bc6a0e7c53c7453cb56dacfbcf44abd7a16f6c808d6800c82d8e9856c63f6879",
+      "raw_archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-063/20261129/native/final/x86-exact.tar.gz",
+      "raw_archive_sha256": "fc8272e875e883ccde1261f1b6f1d17eab4830fdf28702c32533b71693d01610",
+      "bytes": 915982,
+      "members": 86,
+      "results_sha256": "6fa414ba03fd6d6583a2780b440409c32003e0eef5a7df601021d5aefdad618f",
       "environment_sha256": "f2a3a3e90edfa6c957bf36b7409fbd356468f6fb3a08256694091adfc95260bc",
       "oracle_output_sha256": "3b82caee40bcee4c3d04d127ece458cdf5bef1ff13ede1f75e4b4476283ce1c8",
-      "binary_sha256": "af07394e59503e20caccf89cac7ca4708b3102baf45c0aedf969ab7543da4609",
+      "binary_sha256": "ed929a61452d8143d84dd765b8200c3f185cc8a3d0b4716f66b3eae30d195af3",
       "replay_workspace_sha256": "8a8901c59e60b9ff33addb699ecf47bc86cba1a971357e4b71db2748296c6fde",
-      "final_contracts_log_sha256": "a738a33577ce503941fc63b92621bd942d591b18ac28da802cd9628fd487074f",
+      "final_contracts_log_sha256": "c0708bf167272565bf9fa35c7aa48bb833700d96fd33587325aa13eb040daae4",
       "verification": "archive read, source head, trace hashes, counts and contracts checked"
     }
+  },
+  "original_campaign": {
+    "source_commit": "7c51ab769492a1e23cc098a2f3d8ffcd6aed08d9",
+    "host_archives_sha256": {
+      "arm": "190bcc58abeaaf9543869cbb101264a0be3f5554af44c11d7d2b4f6569226838",
+      "x86": "479451ee499ac85d73603be939827375cdfd2778d39e99f56dc72a37165c8f05"
+    },
+    "same_oracle_observations": true
   }
 }

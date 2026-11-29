@@ -1,9 +1,11 @@
 # Measurements
 
-Measured executable source `7c51ab769492a1e23cc098a2f3d8ffcd6aed08d9`. Both native hosts verified the source
+Measured executable source `c4650f3dc592de47ce1545f97d8bf8eea5cef3ea`. Both native hosts verified the source
 archive and file identities, ran Rust 1.93.0 with `-C target-cpu=native`,
-and pinned replay to CPU 0. A source-preserving follow-up at `c4b5b8a5ccdd265d22f7f3a2bcfac04c498037c5`
-strengthened the demotion test. Both hosts passed all five final contracts.
+and pinned replay to CPU 0. Both hosts passed all five final contracts and
+the Cargo all-targets invocation. This campaign reruns the original fixed
+schedule after handling Cargo's argument-free bench entry point. The earlier
+campaign remains in the evidence directory.
 
 Each host ran 224 timed, 112 identical-policy control and 28 disposable
 warmup processes, plus 284 per-request oracle processes. All assignments
@@ -22,25 +24,25 @@ while leaving its members unresolved at the 3% cutoff.
 
 | Workload (requests) | LRU | Tiny | Unaged | Window | A/A max | CPU pick | +1 µs miss pick |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| cold-eight (512) | 507 / 7.66[7.54,19.73] | 507 / 14.07[13.96,14.21] | 507 / 13.20[13.06,17.29] | 507 / 20.88[18.96,21.04] | 61.6% | lru | lru |
-| fit-64 (49152) | 49152 / 6.87[6.84,7.31] | 49152 / 13.25[13.15,13.44] | 49152 / 12.42[12.39,12.63] | 49152 / 19.17[19.03,19.79] | 4.0% | lru | lru |
-| scan-64 (28672) | 8192 / 39.51[38.72,51.44] | 12288 / 46.92[46.65,47.44] | 12288 / 45.67[44.97,46.29] | 12288 / 47.25[46.73,47.81] | 11.7% | lru | unresolved |
-| scan-512 (43008) | 12288 / 235.93[233.86,236.36] | 18432 / 217.75[211.89,221.85] | 18432 / 202.96[200.66,204.26] | 18432 / 191.03[186.70,194.22] | 1.6% | window | unresolved |
-| shift-64 (32768) | 32704 / 6.98[6.94,7.22] | 32256 / 13.80[13.77,14.53] | 0 / 51.41[50.81,52.39] | 32156 / 45.27[44.42,46.26] | 4.0% | lru | lru |
-| burst-64 (36864) | 24576 / 43.66[43.08,44.36] | 1927 / 57.01[56.47,57.41] | 0 / 51.61[51.22,52.70] | 24576 / 35.29[34.99,35.49] | 10.9% | window | unresolved |
-| cycle-65 (33280) | 0 / 43.14[42.35,46.05] | 31161 / 16.13[16.09,16.30] | 32704 / 13.20[13.16,13.60] | 27272 / 52.43[51.95,56.25] | 7.0% | unaged | unaged |
+| cold-eight (512) | 507 / 7.65[7.52,19.77] | 507 / 14.12[14.08,14.26] | 507 / 13.21[13.06,22.84] | 507 / 19.35[19.10,19.68] | 59.3% | lru | lru |
+| fit-64 (49152) | 49152 / 6.89[6.87,7.39] | 49152 / 13.14[13.12,13.25] | 49152 / 12.49[12.42,12.71] | 49152 / 19.17[19.08,19.85] | 47.8% | lru | lru |
+| scan-64 (28672) | 8192 / 39.70[38.53,41.24] | 12288 / 47.08[46.65,47.76] | 12288 / 45.94[44.86,48.54] | 12288 / 47.65[46.99,59.84] | 26.8% | lru | unresolved |
+| scan-512 (43008) | 12288 / 235.42[234.10,238.22] | 18432 / 216.91[211.95,227.51] | 18432 / 202.62[201.05,210.30] | 18432 / 193.42[190.52,195.34] | 1.8% | window | unresolved |
+| shift-64 (32768) | 32704 / 6.97[6.93,7.22] | 32256 / 13.79[13.76,14.16] | 0 / 51.58[50.57,52.36] | 32156 / 45.35[44.27,47.63] | 7.3% | lru | lru |
+| burst-64 (36864) | 24576 / 43.70[43.27,45.65] | 1927 / 57.05[56.53,65.57] | 0 / 51.39[50.70,53.06] | 24576 / 35.15[35.05,44.33] | 2.4% | window | unresolved |
+| cycle-65 (33280) | 0 / 43.32[41.96,45.48] | 31161 / 16.44[16.10,16.96] | 32704 / 13.42[13.19,13.67] | 27272 / 52.26[51.85,52.72] | 2.9% | unaged | unaged |
 
 ### x86-64
 
 | Workload (requests) | LRU | Tiny | Unaged | Window | A/A max | CPU pick | +1 µs miss pick |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| cold-eight (512) | 507 / 7.89[7.82,8.19] | 507 / 13.50[13.36,13.85] | 507 / 12.42[12.32,33.58] | 507 / 17.07[16.77,21.09] | 8.7% | lru | lru |
-| fit-64 (49152) | 49152 / 7.08[6.60,7.19] | 49152 / 12.16[12.12,14.66] | 49152 / 11.43[11.36,11.90] | 49152 / 16.76[16.46,17.19] | 7.7% | lru | lru |
-| scan-64 (28672) | 8192 / 43.85[42.79,48.76] | 12288 / 36.55[36.24,37.07] | 12288 / 37.19[36.25,39.78] | 12288 / 40.31[38.14,51.66] | 2.1% | unresolved | unresolved |
-| scan-512 (43008) | 12288 / 180.03[179.57,188.02] | 18432 / 181.75[180.94,183.18] | 18432 / 177.69[176.69,181.31] | 18432 / 163.11[162.22,167.92] | 8.0% | window | unresolved |
-| shift-64 (32768) | 32704 / 6.94[6.37,7.49] | 32256 / 12.68[12.65,13.50] | 0 / 41.31[40.90,53.19] | 32156 / 55.20[54.75,56.53] | 7.5% | lru | lru |
-| burst-64 (36864) | 24576 / 37.12[36.46,50.28] | 1927 / 54.85[52.28,60.37] | 0 / 41.21[40.35,41.95] | 24576 / 29.64[28.31,32.98] | 3.2% | window | unresolved |
-| cycle-65 (33280) | 0 / 60.42[59.12,70.44] | 31161 / 22.67[21.75,24.29] | 32704 / 18.30[17.66,18.98] | 27272 / 72.86[71.92,73.86] | 24.3% | unaged | unaged |
+| cold-eight (512) | 507 / 7.58[7.47,8.81] | 507 / 13.57[13.47,13.76] | 507 / 12.39[12.29,15.78] | 507 / 16.99[16.81,21.58] | 33.6% | lru | lru |
+| fit-64 (49152) | 49152 / 6.56[6.38,7.19] | 49152 / 12.20[12.14,17.78] | 49152 / 11.46[11.36,16.75] | 49152 / 16.98[16.64,24.96] | 15.3% | lru | lru |
+| scan-64 (28672) | 8192 / 28.90[28.23,46.01] | 12288 / 35.95[35.29,36.71] | 12288 / 36.58[36.04,37.95] | 12288 / 37.11[36.47,45.37] | 21.8% | lru | unresolved |
+| scan-512 (43008) | 12288 / 188.96[183.39,208.36] | 18432 / 180.17[178.26,185.37] | 18432 / 177.09[175.76,180.46] | 18432 / 171.14[151.77,187.55] | 18.4% | unresolved | unresolved |
+| shift-64 (32768) | 32704 / 6.69[6.37,10.90] | 32256 / 12.75[12.68,13.28] | 0 / 41.97[41.28,77.44] | 32156 / 36.36[35.18,44.82] | 12.8% | lru | lru |
+| burst-64 (36864) | 24576 / 32.97[32.22,36.81] | 1927 / 49.70[48.80,60.28] | 0 / 41.94[41.40,76.56] | 24576 / 31.62[30.50,34.08] | 3.6% | window | unresolved |
+| cycle-65 (33280) | 0 / 32.67[30.81,41.79] | 31161 / 15.09[14.98,15.29] | 32704 / 12.26[12.16,16.91] | 27272 / 52.88[52.59,54.54] | 6.7% | unaged | unaged |
 
 A scan of 128 unique keys between 32-key reuse phases reduced LRU to
 8,192 hits. All three frequency policies retained 12,288 hits. At 512
@@ -58,10 +60,15 @@ for LRU, one queue and four row buffers for direct gates, and three queues
 plus four row buffers for Window at the benchmark capacities. Access stays
 within those capacities. No allocator instrumentation ran.
 
-The small Arm case had one large A/A difference (61.6%). Treat fine timing
-differences there with caution. Timed results describe the in-memory key
-simulator. Window and segmented main evict and touch different keys. Queue
+Treat fine timing differences with caution where same-policy controls show
+large swings. Timed results describe the in-memory key simulator. Window and segmented main evict and touch different keys. Queue
 scan lengths and removals can therefore change with the policy. The
 disassembly captures the linked binary, and the timing establishes an
 elapsed-cost difference for these traces. Neither identifies a hardware
 cause or measures payload retrieval, cache concurrency or tail latency.
+
+Host repeatability differs by workload. The first x86-64 campaign left
+scan-64 CPU unresolved and selected Window for scan-512. The final
+campaign selected LRU for scan-64 and left scan-512 unresolved. Both
+campaigns agree on all hit counts and on the modeled decisions. Treat
+the x86-64 CPU-only scan rankings as sensitive to the run.
