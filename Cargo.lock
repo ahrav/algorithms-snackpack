@@ -91,6 +91,10 @@ name = "segment-trees"
 version = "0.1.0"
 
 [[package]]
+name = "sharded-free-lists"
+version = "0.1.0"
+
+[[package]]
 name = "shortest-path-queues"
 version = "0.1.0"
 
