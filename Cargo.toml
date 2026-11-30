@@ -70,6 +70,7 @@ members = [
     "topics/057-deadline-scheduling-and-admission-control",
     "topics/058-deficit-round-robin-and-fair-queueing",
     "topics/059-k-way-merge-tombstones-and-snapshots",
+    "topics/064-sharded-free-lists-and-cross-thread-reclamation",
 ]
 resolver = "3"
 
