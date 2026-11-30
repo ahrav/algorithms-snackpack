@@ -1,0 +1,67 @@
+{
+  "source_commit": "a02a9b2efc629f87945eb9b622fee63836a3f1b7",
+  "source_archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-064/20261130/native/source.tar",
+  "source_archive_sha256": "6a1fb885c41c832bf49bf8d9650c387c35f2a7499e896ad74c6567282c10e490",
+  "hosts": {
+    "arm": {
+      "run_id": "topic064-20261130-arm",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-064/20261130/native/arm.tar.gz",
+      "archive_sha256": "b7147e1ac7e5204ce40fb64f7f87cf8e7db1841449597edb3984c4d9620ff0df",
+      "bytes": 4298489,
+      "file_count": 18,
+      "verified_remote_match": true,
+      "cpu": "c7g.16xlarge (AWS Graviton3, ARM implementer 0x41, part 0xd40)",
+      "manifest_sha256": "bd3d199abd2275f2f558051aecaa47d81abd282c8ab74150150b97fdd7e4b970",
+      "sample_log_sha256": "49a93df87f03ac529ecf775331960d47f23b0ca280a3814c92a6f8778d108c84",
+      "median_setup_ms": 0.1903265,
+      "source": "a02a9b2efc629f87945eb9b622fee63836a3f1b7",
+      "uname": [
+        "Linux",
+        "dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com",
+        "6.12.115-140.210.amzn2023.aarch64",
+        "#1 SMP Wed Nov 11 00:31:12 UTC 2026",
+        "aarch64",
+        "aarch64"
+      ],
+      "cpus": "0,1,2,3",
+      "flags": [
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "target-cpu=native"
+      ],
+      "image_sha256": "e349c6d1b40fd4ac398272dbe233a74f4d5bac9e09564840898bc4230ad962c3"
+    },
+    "x86": {
+      "run_id": "topic064-20261130-x86",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-064/20261130/native/x86.tar.gz",
+      "archive_sha256": "1522738fee4b8f2267284554ae2edf2ff8853a3ee5d410e049f29a1f2739b24a",
+      "bytes": 5018331,
+      "file_count": 18,
+      "verified_remote_match": true,
+      "cpu": "Intel Xeon Platinum 8488C",
+      "manifest_sha256": "ef26cfdd43559eca4b47ef9f282726d7c92eef98d705f86a29d0e3fb997a7b2a",
+      "sample_log_sha256": "00d50ecbe4614ebe2e1919a6ad449836b10d9d2956dd7c979b47f5b2d393ad1b",
+      "median_setup_ms": 0.1809525,
+      "source": "a02a9b2efc629f87945eb9b622fee63836a3f1b7",
+      "uname": [
+        "Linux",
+        "dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com",
+        "6.12.115-140.213.amzn2023.x86_64",
+        "#1 SMP PREEMPT_DYNAMIC Fri Nov 27 01:39:45 UTC 2026",
+        "x86_64",
+        "x86_64"
+      ],
+      "cpus": "0,1,2,3",
+      "flags": [
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "target-cpu=native"
+      ],
+      "image_sha256": "155d31c4186753085e33c70541aa0115df712a791bef793ec3b8105d79ae3cac"
+    }
+  }
+}
