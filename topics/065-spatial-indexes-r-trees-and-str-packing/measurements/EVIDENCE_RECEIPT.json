@@ -1,0 +1,59 @@
+{
+  "source_commit": "94c0e1184a7ba5d66738e7daf3719cd594186195",
+  "source_archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-065/20261201/native/source.tar.gz",
+  "source_archive_sha256": "bcefb57a8ba9baecdab4d1c4b6af246af817d6594c8efde21479dbd486fb6e56",
+  "hosts": {
+    "arm": {
+      "run_id": "topic065-20261201-arm",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-065/20261201/native/arm.tar.gz",
+      "archive_sha256": "cd513332bb55c446a71c745f1f1207067363401a5ab3a99427f91a74a97c0998",
+      "bytes": 4960188,
+      "file_count": 15,
+      "verified_remote_match": true,
+      "source": "94c0e1184a7ba5d66738e7daf3719cd594186195",
+      "hostname": "dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com",
+      "uname": "Linux 6.12.115-140.210.amzn2023.aarch64 #1 SMP Wed Nov 11 00:31:12 UTC 2026 aarch64",
+      "cpu": "ARM vendor, model 1 stepping r1p1; lscpu leaves the marketing name empty",
+      "available_cpus": 64,
+      "pinned_cpu": 1,
+      "toolchain": "rustc 1.93.0",
+      "flags": [
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "debuginfo=1"
+      ],
+      "manifest_sha256": "8249aa7361eedfda042c8645479f0eb0a43abcfaf1e4e500cb809524f0e97f79",
+      "environment_sha256": "e93c12a3a31df3cfb7d1a13568544ef9a94f770af124938b437c1aa4c1cf7461",
+      "sample_log_sha256": "9b544a0e5225eaffb09e3d7ea1b5c7a32d489d03654326567a2f9f2e1777cbe8",
+      "image_sha256": "c00caf11b7939069553eb08536df16393509f605ccda99137b2fb353e177ef20"
+    },
+    "x86": {
+      "run_id": "topic065-20261201-x86",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-065/20261201/native/x86.tar.gz",
+      "archive_sha256": "9a886ac2bbb3ce423dbe54ff42615ff39d50242765a7ffd7ab945af74d7e2a89",
+      "bytes": 5745333,
+      "file_count": 15,
+      "verified_remote_match": true,
+      "source": "94c0e1184a7ba5d66738e7daf3719cd594186195",
+      "hostname": "dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com",
+      "uname": "Linux 6.12.115-140.213.amzn2023.x86_64 #1 SMP PREEMPT_DYNAMIC Fri Nov 27 01:39:45 UTC 2026 x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8488C",
+      "available_cpus": 192,
+      "pinned_cpu": 1,
+      "toolchain": "rustc 1.93.0",
+      "flags": [
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "debuginfo=1"
+      ],
+      "manifest_sha256": "8249aa7361eedfda042c8645479f0eb0a43abcfaf1e4e500cb809524f0e97f79",
+      "environment_sha256": "ecab64826999411d1816efe4079f1f0be4d908de4875bb11b539bdd6690d0f81",
+      "sample_log_sha256": "83fec6c2ac5b1e4982f376c66a7388d9ffcc8752eac0ee84bb2b452bd284c61d",
+      "image_sha256": "2dd34480383cbf66b508055ce8e3891f093f867e0a91784d3ddefe2ea47070aa"
+    }
+  }
+}

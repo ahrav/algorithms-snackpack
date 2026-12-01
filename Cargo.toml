@@ -71,6 +71,7 @@ members = [
     "topics/058-deficit-round-robin-and-fair-queueing",
     "topics/059-k-way-merge-tombstones-and-snapshots",
     "topics/064-sharded-free-lists-and-cross-thread-reclamation",
+    "topics/065-spatial-indexes-r-trees-and-str-packing",
 ]
 resolver = "3"
 
