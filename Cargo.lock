@@ -103,6 +103,10 @@ name = "sorting_lab"
 version = "0.1.0"
 
 [[package]]
+name = "spatial-indexes"
+version = "0.1.0"
+
+[[package]]
 name = "swisstable-metadata-filtering"
 version = "0.1.0"
 
