@@ -1,0 +1,39 @@
+{
+  "source_commit": "66eab26378a34311845ace8be9402a9c86bf53f7",
+  "source_archive_sha256": "3de2e7ff6f3f9c614b67be2d183c43df3b2be6eb0b064c3ee067b80a9c910bc6",
+  "figure_sha256": "b078ec834e7e502ac032820baad8634fad7a0456c7c75d3534dae475d6ee2d82",
+  "hosts": {
+    "arm": {
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-066/20261202/native/arm.tgz",
+      "archive_sha256": "d63781afcd12ddf2306bbdc756f73a2e8c423046895b6871ee74482e2f38ed52",
+      "archive_size_bytes": 3682752,
+      "members": 14,
+      "regular_files": 13,
+      "run_id": "topic-066-20261202-arm",
+      "design_sha256": "436b9bf1daaf5e1653a5a08f34e2455661a1feea8d1eb6ce440ec2eab2d9acca",
+      "samples_sha256": "9485a1cccba4048b764335624f4dfef6a9ec203c0d7dc500e14e070ac600bc37",
+      "replay_binary_sha256": "b5688f705e3eebf92f777d3ae4df8836c2b1051f66bc36c26ad7f4f56315c875",
+      "hostname": "dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com",
+      "kernel": "Linux dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com 6.12.115-140.210.amzn2023.aarch64 #1 SMP Wed Nov 11 00:31:12 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux",
+      "cpu": 0,
+      "flags": "--edition 2024 -C opt-level=3 -C target-cpu=native",
+      "verified": "Archive, source commit, source archive checksum, binary identities, 105 process assignments and all 6,720 snapshot answers rechecked."
+    },
+    "x86": {
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-066/20261202/native/x86.tgz",
+      "archive_sha256": "9d97602e373cc3fe6bab0957d2ba336f074e94fd6819903ff42b5a40b92fe239",
+      "archive_size_bytes": 4268600,
+      "members": 14,
+      "regular_files": 13,
+      "run_id": "topic-066-20261202-x86",
+      "design_sha256": "436b9bf1daaf5e1653a5a08f34e2455661a1feea8d1eb6ce440ec2eab2d9acca",
+      "samples_sha256": "a91c00e5ff47df5495656f851adcf7182c4085ce449c8528789053773a953e78",
+      "replay_binary_sha256": "6bbab63e3ff9d4cf5fc4b1783117ce34dd300e67c6902e72d57d9736da544e1c",
+      "hostname": "dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com",
+      "kernel": "Linux dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com 6.12.115-140.213.amzn2023.x86_64 #1 SMP PREEMPT_DYNAMIC Fri Nov 27 01:39:45 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "cpu": 0,
+      "flags": "--edition 2024 -C opt-level=3 -C target-cpu=native",
+      "verified": "Archive, source commit, source archive checksum, binary identities, 105 process assignments and all 6,720 snapshot answers rechecked."
+    }
+  }
+}

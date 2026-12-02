@@ -72,6 +72,7 @@ members = [
     "topics/059-k-way-merge-tombstones-and-snapshots",
     "topics/064-sharded-free-lists-and-cross-thread-reclamation",
     "topics/065-spatial-indexes-r-trees-and-str-packing",
+    "topics/066-incremental-multiset-computation-and-differential-dataflow",
 ]
 resolver = "3"
 
