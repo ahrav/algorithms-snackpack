@@ -73,6 +73,7 @@ members = [
     "topics/064-sharded-free-lists-and-cross-thread-reclamation",
     "topics/065-spatial-indexes-r-trees-and-str-packing",
     "topics/066-incremental-multiset-computation-and-differential-dataflow",
+    "topics/067-cumulative-resource-scheduling-and-edge-finding",
 ]
 resolver = "3"
 

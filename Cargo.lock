@@ -27,6 +27,10 @@ name = "cuckoo-hashing"
 version = "0.1.0"
 
 [[package]]
+name = "cumulative-scheduling"
+version = "0.1.0"
+
+[[package]]
 name = "cycle-detection-and-deadlock-resolution"
 version = "0.1.0"
 
