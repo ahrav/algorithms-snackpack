@@ -1,0 +1,52 @@
+{
+  "source_commit": "4918769446df3cc42fe203a6a22819ff54f7c789",
+  "source_archive_sha256": "a0f8af318f6544d0befcf830e64927c16df3cb9926f09ff89d5a43bc274b367a",
+  "source_manifest_sha256": "584bd569d4ec6d84cf99c80c2f8568adfd2c34e0c91b4e771a3cc0ce3b264879",
+  "figure_sha256": "b32ba05ef436c370ccf0fa616a897fa0e4d569cd42c4665a9b807f738cbfb8ff",
+  "hosts": {
+    "arm": {
+      "hostname": "dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com",
+      "kernel": "Linux 6.12.115-140.210.amzn2023.aarch64 aarch64",
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "flags": "--edition 2024 -C opt-level=3 -C target-cpu=native",
+      "run_id": "topic-067-20261203-arm",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-067/20261203/native/arm.tgz",
+      "archive_sha256": "3fe0b859063238b600edba1e67d7213e07d48b3b2884cd2961f1854831c92270",
+      "archive_size_bytes": 3624679,
+      "members": 6,
+      "member_sha256": {
+        "arm.csv": "cb9cd86f3dfe36897d5e8355678050ab437890e871a99118670ad04bad227605",
+        "arm.log": "3aa9d3c8fc5c92003e350cc4279e0e56478b7bd1a65e9921833f13a9c75b6b7d",
+        "arm.metadata": "0d1509adc06df2e290c61c0a258a40c12144aa1b5f7ecb9f9d7aad8e918438f9",
+        "arm.bench": "5deaa7525feae7bb78304bb299c0a05ff09cb1759ac5fea041e822ffd6121e79",
+        "arm.contracts": "4ea9991f5036ba173a147a6f701ddeba358e175d41fe4196c126b467edfc44e6",
+        "arm.example": "6dc9bbc003dd1930886f453e7541faed183429598480bb2166fc78eb44c2f29a"
+      },
+      "timed_processes": 144,
+      "warmup_processes": 12,
+      "verification": "Source archive, binary and sample hashes, process assignments, and all output counts matched independently."
+    },
+    "x86": {
+      "hostname": "dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com",
+      "kernel": "Linux 6.12.115-140.213.amzn2023.x86_64 x86_64",
+      "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+      "flags": "--edition 2024 -C opt-level=3 -C target-cpu=native",
+      "run_id": "topic-067-20261203-x86",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-067/20261203/native/x86.tgz",
+      "archive_sha256": "9cec776098510a5491da045109512d753881806a2024d50a8221d8908101a2cf",
+      "archive_size_bytes": 4360085,
+      "members": 6,
+      "member_sha256": {
+        "x86.csv": "69d50a658d83722f7043bdda6663a41616b5ca088d30f824ef8b0f53ef948649",
+        "x86.log": "1b16ce00e48fcf1ba1783d008a8f9060587865cf3be2b84a2bf4bebf33c131e0",
+        "x86.metadata": "eb4e6a24028fc994acddec81e8f968fe09efe0bf5e2e422727603c1e721b2c10",
+        "x86.bench": "fa1b7511117d5e37ba3f3e55a42b1c0b57fddca0548c454bd0fabe3a369b4fc2",
+        "x86.contracts": "021e44f30c335951cec42e443f3aa05f6a6af0e7c00f749ce6548585658d672e",
+        "x86.example": "ad8b6f0b3b8dac8ff8c1c6919172074a06fb5bbc4fdebb880023da3a20966f96"
+      },
+      "timed_processes": 144,
+      "warmup_processes": 12,
+      "verification": "Source archive, binary and sample hashes, process assignments, and all output counts matched independently."
+    }
+  }
+}
