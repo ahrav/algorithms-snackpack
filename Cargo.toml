@@ -74,6 +74,7 @@ members = [
     "topics/065-spatial-indexes-r-trees-and-str-packing",
     "topics/066-incremental-multiset-computation-and-differential-dataflow",
     "topics/067-cumulative-resource-scheduling-and-edge-finding",
+    "topics/068-static-range-minimum-queries",
 ]
 resolver = "3"
 
