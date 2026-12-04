@@ -1,0 +1,63 @@
+{
+  "source_commit": "5f93babcb9b5a935d901c310cefdb49f9314ccd4",
+  "source_archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-068/20261204/native/source.tgz",
+  "source_archive_sha256": "99c067b30a32a1f9c0417d9966c904f0d9810aae72622d31af03af758ef052e1",
+  "source_manifest_sha256": "ab3a2ab7ba4eb115c2f9e999861e6f972d429255f649c26471d3329782ea3584",
+  "figure_sha256": "0ecb1b21d3417a125c213e8d820aa12d6f01f566532e9e3869b3e1e48de73e07",
+  "hosts": {
+    "arm": {
+      "hostname": "dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com",
+      "uname": "Linux dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com 6.12.115-140.210.amzn2023.aarch64 #1 SMP Wed Nov 11 00:31:12 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux",
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "flags": "--edition 2024 -C opt-level=3 -C target-cpu=native",
+      "run_id": "topic-068-20261204-arm",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-068/20261204/native/arm.tgz",
+      "archive_sha256": "e9593b7592b7d2c5ce4b9051f4ba8d1c5bd8473bf612dfa9cd048c68eaef3dac",
+      "archive_size_bytes": 4334045,
+      "members": 11,
+      "member_sha256": {
+        "contracts": "0dc0e633310577834642506ae2735d729c09df0b664458d2490fddde0d6dd85b",
+        "contracts.txt": "826b16d6fc0d0f296e3fa98e3831e366d61218bb07147eef7eefec4308d3c9a8",
+        "environment.txt": "aff38e7f4507bc38141a569502f228a75bf669bc1da5b5f35e9006add37213de",
+        "libstatic_range_minimum_queries.rlib": "e36c78d015f9a898c1b6a04a2b21bdf23581e114a1f4243134a34d04a9fb04e4",
+        "linked.asm": "9076e17a1ed39bb30a0cee8124bb4ecd0c128efc1420f6c20749e1afb7ab20af",
+        "measure": "ec9ce0146b8c6aaec1046cd09ddbc65f8967b6d26958898fe3e6e8cdb271bf7d",
+        "quick": "9485ab6d426b2601c4363651c81cc9dafcbb4ca87cfbe6bc26e9e93a494bdc14",
+        "quick.txt": "4b358bfa18f8c764b75bc2df6f7bf42fc8d4be8426deeb284c8dfc7cb83a7b61",
+        "samples.csv": "2698471d4cc88b4b7c0fa99a04f0d4861b41fbfd02a308dcb0549c4bd308f87d",
+        "summary.json": "ecfd8fd1bc732798d44a7a6bacc4f1447f0da1113b69e15ab4c0f5b2631fefd7",
+        "SHA256SUMS": "76a42fa9446d11662800c197cde7911636bdb676ce55920ced981a3e9d2a039d"
+      },
+      "timed_processes": 224,
+      "warmup_processes": 28,
+      "verification": "Archive hashes, all member hashes, binary identities, exact source checkout, paired order and checksums verified."
+    },
+    "x86": {
+      "hostname": "dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com",
+      "uname": "Linux dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com 6.12.115-140.213.amzn2023.x86_64 #1 SMP PREEMPT_DYNAMIC Fri Nov 27 01:39:45 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+      "flags": "--edition 2024 -C opt-level=3 -C target-cpu=native",
+      "run_id": "topic-068-20261204-x86",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-068/20261204/native/x86.tgz",
+      "archive_sha256": "c6b3f0d739b5c5b799844e480b864a29f12010d8bdf41e0c252d65eb9cbe5961",
+      "archive_size_bytes": 5173810,
+      "members": 11,
+      "member_sha256": {
+        "contracts": "4b8d71bb551a40ea5b775f11bb53e4431314d227d130bc40b8b2d57d7220eaf2",
+        "contracts.txt": "826b16d6fc0d0f296e3fa98e3831e366d61218bb07147eef7eefec4308d3c9a8",
+        "environment.txt": "bd979a8b2c4de45f0ca9cafafa728060907d1c8b3572c3b6f5fe5e55d69be6ec",
+        "libstatic_range_minimum_queries.rlib": "71298c61a1ce463e67d1bdea2b9e0b44dbf4815c394102aa35e23c4af4a41347",
+        "linked.asm": "07711df7f0fcb1a5535d656522d3b95dc31df33bf2e88d63f9f7e0b34aee528f",
+        "measure": "5477846a39ceb388680a581be72bd385c326b6cd8e6f8f547bdb47759f56e636",
+        "quick": "1c1f188b1a72d7b16c1091a2dda6a3bd20d5ac97d12716b154d1484bb0101656",
+        "quick.txt": "4b358bfa18f8c764b75bc2df6f7bf42fc8d4be8426deeb284c8dfc7cb83a7b61",
+        "samples.csv": "5c14851db5be6578f29eeee0864b772b662316b7f3581fa4bc59c8b95c700683",
+        "summary.json": "bcd6ca82a1f1dc52bffae308a02d3d57660d3dce656e34d440e50d7db13ce8a7",
+        "SHA256SUMS": "e695eaf0c290973417f70072e4eebe33339c22d6acd19b2c26e10d0591cd3a2a"
+      },
+      "timed_processes": 224,
+      "warmup_processes": 28,
+      "verification": "Archive hashes, all member hashes, binary identities, exact source checkout, paired order and checksums verified."
+    }
+  }
+}
