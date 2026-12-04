@@ -24,7 +24,7 @@ def pick(samples):
     winner = best if all(
         a * 100 <= b * 95
         for name in rank[1:]
-        for a, b in zip(samples[best], samples[name], strict=True)
+        for a, b in zip(samples[best], samples[name])
     ) else "unresolved"
     return {
         "lowest_median": best,
@@ -47,7 +47,9 @@ def run(binary, raw, summary):
             for attempt, order in enumerate((CANDIDATES, *orders())):
                 for pos, name in enumerate(order):
                     line = subprocess.check_output([binary, name, workload], text=True)
-                    row = dict(zip(FIELDS, map(int, line.strip().split(",")), strict=True))
+                    columns = line.strip().split(",")
+                    assert len(columns) == len(FIELDS), line
+                    row = dict(zip(FIELDS, map(int, columns)))
                     checksums.add(row["sum"])
                     assert row["repeats"] > 0
                     writer.writerow((workload, attempt, pos, name, *row.values()))
@@ -57,6 +59,7 @@ def run(binary, raw, summary):
                             per_candidate[name].append(row[metric] / row["repeats"])
                 stream.flush()
             assert len(checksums) == 1
+            assert all(len(xs) == 8 for metric in samples.values() for xs in metric.values())
             report[workload] = {metric: pick(timings) for metric, timings in samples.items()}
             report[workload]["capacity"] = capacity
     summary.write_text(json.dumps(report, indent=2) + "\n")
