@@ -224,6 +224,7 @@ impl Index {
     ///
     /// Returns `None` if any input code is outside the alphabet. An empty
     /// sequence accepts any alphabet bound, including zero.
+    #[must_use]
     pub fn new(values: &[u32], alphabet: u32, kind: Kind) -> Option<Self> {
         if values.iter().any(|&value| value >= alphabet) {
             return None;
@@ -257,6 +258,7 @@ impl Index {
 
     /// Returns the zero-based `k`-th smallest code in `[left, right)`.
     /// Returns `None` for an invalid range or rank.
+    #[must_use]
     pub fn quantile(&self, left: usize, right: usize, k: usize) -> Option<u32> {
         let span = self.span(left, right)?;
         if k >= span.len() {
@@ -270,6 +272,7 @@ impl Index {
 
     /// Counts occurrences of `value` in `[0, end)`.
     /// An absent code counts as zero. An out-of-bounds `end` returns `None`.
+    #[must_use]
     pub fn rank(&self, value: u32, end: usize) -> Option<usize> {
         let span = self.span(0, end)?;
         if value >= self.alphabet {
@@ -283,6 +286,7 @@ impl Index {
 
     /// Counts codes in `[low, high)` across positions `[left, right)`.
     /// Reversed value bounds or invalid index bounds return `None`.
+    #[must_use]
     pub fn frequency(&self, left: usize, right: usize, low: u32, high: u32) -> Option<usize> {
         let span = self.span(left, right)?;
         if low > high {
@@ -301,6 +305,7 @@ impl Index {
     }
 
     /// Returns heap capacity in bytes, excluding allocator overhead and the inline index header.
+    #[must_use]
     pub fn heap_bytes(&self) -> usize {
         match &self.storage {
             Storage::Tree(tree) => tree.heap_bytes(),
@@ -358,6 +363,7 @@ fn below(layout: &impl Layout, mut span: Span, depth: u32, alphabet: u32, bound:
 /// Independent direct models using only the original sequence.
 pub mod reference {
     /// Sorts a copied subrange and returns the requested value.
+    #[must_use]
     pub fn quantile(values: &[u32], left: usize, right: usize, k: usize) -> Option<u32> {
         let mut ordered = values.get(left..right)?.to_vec();
         ordered.sort_unstable();
@@ -365,6 +371,7 @@ pub mod reference {
     }
 
     /// Counts a symbol in the supplied prefix.
+    #[must_use]
     pub fn rank(values: &[u32], value: u32, end: usize) -> Option<usize> {
         Some(
             values
@@ -376,6 +383,7 @@ pub mod reference {
     }
 
     /// Counts elements within the supplied index and value ranges.
+    #[must_use]
     pub fn frequency(
         values: &[u32],
         left: usize,

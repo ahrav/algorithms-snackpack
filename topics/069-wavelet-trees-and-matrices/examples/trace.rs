@@ -1,3 +1,5 @@
+//! Prints one quantile, rank and frequency answer for each layout.
+
 use wavelet_trees_and_matrices::{Index, Kind};
 
 fn main() {

@@ -1,3 +1,5 @@
+//! One candidate and workload per process. Run through benches/run.py.
+
 use std::hint::black_box;
 use std::io::{self, Read};
 use std::str::SplitWhitespace;

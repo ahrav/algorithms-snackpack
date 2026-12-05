@@ -1,3 +1,5 @@
+//! Differential tests against the direct sort and scan reference models.
+
 use wavelet_trees_and_matrices::{Index, Kind, reference};
 
 fn check(values: &[u32], alphabet: u32) {
@@ -36,7 +38,7 @@ fn exhaustive_small_order_and_duplicates() {
         for mut code in 0..3usize.pow(len) {
             let values: Vec<_> = (0..len)
                 .map(|_| {
-                    let value = (code % 3) as u32;
+                    let value = u32::try_from(code % 3).unwrap();
                     code /= 3;
                     value
                 })

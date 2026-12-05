@@ -13,8 +13,10 @@ includes copying, candidate work, and writing scalar answers to a common buffer.
 Process startup, fixture parsing, answer buffer allocation, and result export
 are outside its timer. The recorded process duration includes them.
 A fixture starts in memory, and each new index is constructed before the
-first query. First-use measures build plus first batch plus teardown. Reuse
-measures eight more batches averaged inside the same process.
+first query. First use is the sum of three separately timed stages: build,
+the first batch, and teardown. Reuse measures eight more batches averaged
+inside the same process. The teardown timer runs after those eight reuse
+batches.
 
 Use one discarded order and eight timed rounds per workload. The four
 candidate orders balance positions and immediate predecessors. Pin children
@@ -28,8 +30,8 @@ The independent Python oracle uses sorted slices, prefix counts, and direct
 interval membership. It checks every answer from every process. The workload
 also checks that the last repeated batch matches the first. Keep payload
 capacity, compiler flags, exact binaries, input fixtures, paired raw samples,
-and generated-code excerpts. The experiment measures warm reuse and first use
-immediately after setup on two native builds. Capacity excludes allocator
+and generated-code excerpts. The experiment measures warm reuse and a first
+batch immediately after setup on two native builds. Capacity excludes allocator
 headers, temporary builder storage and inline object headers. Times measure
 these concrete implementations. Attribute differences to execution stages only
 at the granularity of the timers.

@@ -7,6 +7,14 @@ Both hosts used identical input bytes. Each used 256 timed and 32 discarded
 fresh processes, pinned to CPU 0. The seven build, test, and documentation
 gates and the additional workspace all-targets test are separate local checks.
 
+The measured source is commit `a77d599`. Review fixes after measurement added
+the workspace lint table to `Cargo.toml`, `#[must_use]` to the eight public
+functions in `src/lib.rs`, crate-level doc comments to `examples/measure.rs`,
+`examples/trace.rs` and `tests/contracts.rs`, and a checked integer conversion
+to `tests/contracts.rs`. They also named the drop timer position here and in
+`BENCHMARK.md`. `benches/run.py`, `benches/replay.sh` and every executable
+line of `examples/measure.rs` are unchanged.
+
 Each cell gives the winning candidate and median [minimum, maximum] in
 microseconds per 96-query batch. Unresolved cells give the lowest median in
 parentheses. A candidate wins only when every timed round is at least 5%
@@ -23,10 +31,11 @@ faster than all three alternatives in the same round.
 | large-alphabet-mixed-skew | select 83.35 [82.84, 83.94] | matrix 22.43 [22.19, 22.73] | select 41.80 [37.56, 53.18] | unresolved (matrix) 25.49 [23.13, 26.50] |
 | narrow-counts | unresolved (select) 2.26 [2.17, 2.48] | unresolved (select) 0.64 [0.58, 1.05] | unresolved (select) 2.30 [1.68, 3.06] | unresolved (sort) 0.67 [0.58, 0.92] |
 
-First use adds build, first batch, and drop. Reuse averages eight further
-batches once per process. Prefix rank workload endpoints are sized separately
-from the location of the quantile and frequency windows. The input and oracle
-are outside the timer. There is no cache-eviction stage.
+First use adds three separately timed stages: build, first batch, and drop.
+Reuse averages eight further batches once per process. The drop timer runs
+after those eight reuse batches. Prefix rank workload endpoints are sized
+separately from the location of the quantile and frequency windows. The input
+and oracle are outside the timer. There is no cache-eviction stage.
 
 On the uniform 8,192-value workload with 2,048-value windows, each direct
 batch copies 196,608 values and sort or selection touches that scratch.
