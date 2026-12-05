@@ -1,0 +1,51 @@
+{
+  "source_commit": "a77d599068e8c5662158b71a16101fb65c9db2a7",
+  "source_archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-069/20261205/native/source.tar",
+  "source_archive_sha256": "e2ad37dc5bf57ad3b19a4a8625f00f94080c5739c143a0ec001286781e1e2c45",
+  "source_manifest_sha256": "776d8de24eedd40ca03d71fb607c981b7c0c4318545d67b511d896e7dab96705",
+  "figure_sha256": "2ee43f211e58918fee846d075db7d7c953e91e76f20bbcf853e9eca45ee77a7d",
+  "hosts": {
+    "arm": {
+      "hostname": "dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com",
+      "uname": "Linux dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com 6.12.115-140.210.amzn2023.aarch64 #1 SMP Wed Nov 11 00:31:12 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux",
+      "architecture": "aarch64",
+      "cpu_model": "ARM model 1 r1p1 (lscpu)",
+      "available_cpus": "0-63",
+      "pinned_cpu": 0,
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "flags": "--edition=2024 -C opt-level=3 -C target-cpu=native",
+      "run_id": "topic-069-20261205-arm",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-069/20261205/native/arm.tar.gz",
+      "archive_sha256": "6b00683586dd4f3194280cd65e8d48a27f6a7671b50e58b60ba2c5451d498600",
+      "archive_size_bytes": 4070277,
+      "members": 30,
+      "manifest_sha256": "27c7108c1a3ee4f32135470e1909e9fa4afd4ad46324ecb74f91ffb16bf8bf01",
+      "binary_sha256": "1314f5ffc87bf5574330765b7ec80d38ddb7b73701fc5ccbc705bdad89af44f3",
+      "timed_processes": 256,
+      "discarded_processes": 32,
+      "verified_answers": 27648,
+      "verification": "Remote and local archive hashes match. All member hashes, build input identity, linked binary, two-host fixtures, paired order and every answer verified."
+    },
+    "x86": {
+      "hostname": "dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com",
+      "uname": "Linux dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com 6.12.115-140.213.amzn2023.x86_64 #1 SMP PREEMPT_DYNAMIC Fri Nov 27 01:39:45 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8488C",
+      "available_cpus": "0-191",
+      "pinned_cpu": 0,
+      "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+      "flags": "--edition=2024 -C opt-level=3 -C target-cpu=native",
+      "run_id": "topic-069-20261205-x86",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-069/20261205/native/x86.tar.gz",
+      "archive_sha256": "c4f3ae5bb6186a660c036774e6783464e561b81022410ed3255c578d40254321",
+      "archive_size_bytes": 4803700,
+      "members": 30,
+      "manifest_sha256": "7f71b61e9c6852dc750d148e0bc2227d465705187a711efa6c936e79adcd578b",
+      "binary_sha256": "f856241d931f2bfdf31f00c80f248aa78863a747e2093c3a6d419e09bb47504a",
+      "timed_processes": 256,
+      "discarded_processes": 32,
+      "verified_answers": 27648,
+      "verification": "Remote and local archive hashes match. All member hashes, build input identity, linked binary, two-host fixtures, paired order and every answer verified."
+    }
+  }
+}
