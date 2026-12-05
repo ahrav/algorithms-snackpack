@@ -277,3 +277,7 @@ version = "0.1.0"
 [[package]]
 name = "topic051-buddy-allocation"
 version = "0.1.0"
+
+[[package]]
+name = "wavelet-trees-and-matrices"
+version = "0.1.0"
