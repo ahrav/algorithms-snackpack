@@ -8,6 +8,7 @@ publish = false
 [workspace]
 members = [
     "topics/069-wavelet-trees-and-matrices",
+    "topics/070-succinct-bitvector-rank-and-select",
     "topics/063-tinylfu-and-frequency-based-admission",
     "topics/062-inverted-file-vector-search-and-coarse-quantization",
     "topics/061-block-range-indexes-and-lossy-summaries",

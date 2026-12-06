@@ -1,0 +1,55 @@
+{
+  "source_commit": "c728b4d2cf1beee9325444d27e3eaffd0f11e830",
+  "source_archive_sha256": "1417d7a1953b8015904ac92249ed1e580e1feaab15830b327dcbb506414b53da",
+  "source_input_sha256": {
+    "src/lib.rs": "3b0318af3a28a6f2737dddb504886f752bc168459a88f1a57c498c9fb7414ba4",
+    "examples/measure.rs": "00ba746f9bb6dbb01246789f3d7a4de015ffbca7bbf1e933eea523a80325a8e1",
+    "examples/trace.rs": "3e26ada4381d1a0e58f41ae313cfdaa759559d3d58ec2290c1aeb3662fcd2092",
+    "tests/contracts.rs": "a91dbae66782fe1b6960bf00a8ae941f3c96c73cbd47dd9e235609dbc382b9db",
+    "benches/run.py": "2ffb59ab1c9b0c67d4ba4202a96a1280866c3884c03d59d62599389bf6622af8",
+    "benches/replay.sh": "6a063eb2e92edf53936b5f82e7fd067d5c81423a516d2f8538615aaae5e30973"
+  },
+  "figure_sha256": "7bc29cae9e26823e511be377cd3d31ab0a630cf8f99934b5a31d5adc7efc202f",
+  "hosts": {
+    "arm": {
+      "run_id": "topic070-20261206-arm",
+      "archive_path": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-070/20261206/native/arm.tar.gz",
+      "archive_sha256": "2b7267eeeb5e8bc59f75543dd9ea8fe70fac2f9bb7a0699b5172d4c8c0117c72",
+      "archive_bytes": 4324370,
+      "files": 20,
+      "environment_sha256": "5017cde955ddb3a44a27cbcffd838a5acfad16cdf4187477b2d83261a167a83c",
+      "host": "dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com",
+      "binary_sha256": {
+        "measure": "9fc365eba25987587e1893118a027aeac6e2faa8f48fcfbbefbab8f657e1034c",
+        "trace": "5c31c6d6ed4f69bc684c12452191e98dacc3a453d6b0e1e819c7ff3aa0146e3e",
+        "contracts": "c25e1e277ea22aade8844fe91b8976fca063429112ef8e456481c950f27a650d"
+      },
+      "records_sha256": "85801f026f5d809f6207f17be1df679b0980f072941ec5131e952fc5ae8a3af8",
+      "passed_contracts": 4,
+      "measured_processes": 256,
+      "discarded_processes": 32,
+      "oracle_answers": 36864,
+      "verified": true
+    },
+    "x86": {
+      "run_id": "topic070-20261206-x86",
+      "archive_path": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-070/20261206/native/x86.tar.gz",
+      "archive_sha256": "973b6cbb5f4e0e58cba6ed8d25c441df8c7f6093c2c38930dafaf50eaecba1bf",
+      "archive_bytes": 5142222,
+      "files": 20,
+      "environment_sha256": "e770254d822aa61b9434576a2173437d492b7807c2c40796d0a14889e05c9dd9",
+      "host": "dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com",
+      "binary_sha256": {
+        "measure": "24eedbb57e520530327e45cc506db076784ae52fb37373da90fafeb1c53620ae",
+        "trace": "bacb5994daf6563f4c62487e2913fe656062eb51846b5d977c47e2f15e56425e",
+        "contracts": "b5f326f002fab7cea87014489daa2ed94b2c5fe318815dcc07ac2b1bec2d02c8"
+      },
+      "records_sha256": "d22f1f3763d4dcb20bbfaa73e33a92ae01d5d30a10d06041b7a0a54d2990015b",
+      "passed_contracts": 4,
+      "measured_processes": 256,
+      "discarded_processes": 32,
+      "oracle_answers": 36864,
+      "verified": true
+    }
+  }
+}
