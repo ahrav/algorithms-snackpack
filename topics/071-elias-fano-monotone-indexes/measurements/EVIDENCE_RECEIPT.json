@@ -1,0 +1,61 @@
+{
+  "source_commit": "e283b1f2259a55e186cef4753caa0b4c08dcadd3",
+  "source_archive_sha256": "b8d1c9961bf03bd82d7e66299e522e68af2becd9acef5238d6ef82f526f8ccf8",
+  "figure_sha256": "85965b7f4b90c701d68757b4ed649f7becebbd0b85255f4add80f0643f5baa65",
+  "hosts": {
+    "arm": {
+      "run_id": "topic071-20261207-arm",
+      "archive_path": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-071/20261207/arm/result.tar.gz",
+      "archive_sha256": "f656f09e2f9ab250f227c90ba59366fdafa5c11d49fbbbf6196879fc442bea3b",
+      "archive_bytes": 6346905,
+      "files": 24,
+      "environment_sha256": "f6870dfe8e053ce0d8188772dbe7adb76f95355548ac7fa9735b8353990ab44e",
+      "host": "dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com",
+      "pinned_cpu": 2,
+      "binary_sha256": {
+        "measure": "3650bd225bd5b82092e7606e6f814cab00f9ba98c37f1c3443c26b47c9f8da55",
+        "demo": "1d112f9c657f5e1269df05347ff11111987278a68e0cd4f46d75cd8a958708b6",
+        "contracts": "6a011958229a8334db1dcb73eccb596fe731255903827715aeafc0e1cb76f9ef"
+      },
+      "run_manifest_sha256": "efffe908b0b748923d976959f54adc7218a2875407048f785843190bcb6cd437",
+      "records_sha256": "6f1c98aab2d43383f931c362907717c5f23e8f90e933fa8bf53e761bc18abf62",
+      "passed_contracts": 4,
+      "measured_processes": 384,
+      "discarded_processes": 32,
+      "aa_processes": 128,
+      "oracle_answers": 8192,
+      "verified": true
+    },
+    "x86": {
+      "run_id": "topic071-20261207-x86",
+      "archive_path": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-071/20261207/x86/result.tar.gz",
+      "archive_sha256": "7b3e133047b02222afd367e76a9d9cec31959b2262da59c1a272b4662c9905ea",
+      "archive_bytes": 7167549,
+      "files": 24,
+      "environment_sha256": "9b8b223a51ed0c072108582a34066a637134417da7bd11dcde0e776c2ae95217",
+      "host": "dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com",
+      "pinned_cpu": 2,
+      "binary_sha256": {
+        "measure": "6c475da604985e61eb93d6aa7228ac5abb25cc853b05ada14172cebca426a981",
+        "demo": "4cc28f4b199812786a440e826134c624756e99e2e436eecc8ac61b46f49fae4f",
+        "contracts": "3bb9fb0d7ee4472fcd5138db6847f7b65156635847b9a5975375381b1143270c"
+      },
+      "run_manifest_sha256": "8403d1d06d2d3fe4b4bd08122442feda9c52df7b6d30fa069217a184eb0b5c29",
+      "records_sha256": "e84ec87a9218d2d1bbd53ebf8b0092476b03b8ce7baf2b18d0b3911afee7f03a",
+      "passed_contracts": 4,
+      "measured_processes": 384,
+      "discarded_processes": 32,
+      "aa_processes": 128,
+      "oracle_answers": 8192,
+      "verified": true
+    }
+  },
+  "source_input_sha256": {
+    "src/lib.rs": "33804b3252b5dc436ae2c07099cb411613589aa0a0d89ff6af320e82414e85f9",
+    "examples/demo.rs": "5cd7328398716bf7360be67b17bb70df79a90e9e7240ba615d20dbf528c20256",
+    "examples/measure.rs": "d0165e0fadb4ee1e9d28dda03726c095badb651aeeba7f7a4f3c0942c3944ddc",
+    "tests/contracts.rs": "a3783e9baf24225b094780838e42b73dadc3a41aacec3a0a68e0b640d698013a",
+    "benches/run.py": "adcfa121ea9337142a05ebf17f71fd6ad8e088cc6dc21c76ece815401b936743",
+    "benches/replay.sh": "aebb11c1f205ccff5aaba9e0d98f5b2e5fc765bfc6cd62690b7214955a24f594"
+  }
+}
