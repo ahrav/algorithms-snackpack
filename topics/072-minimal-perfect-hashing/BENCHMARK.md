@@ -24,7 +24,7 @@ size require separate experiments.
 Per cell, discard one process per method, then run 12 fresh process blocks
 with each of the six method orders twice. Interleave six pairs of duplicate
 sorted processes as an A/A noise check. Stop at the declared count. Select a
-winner only if all 12 paired values are at least 5% lower than both rivals.
+winner only if all 12 paired values are more than 5% lower than both rivals.
 Report medians, minima, maxima and unresolved cells. Each process supplies one
 sample per phase. An independent Python dictionary checks every returned value.
 Keep whole-process outputs and linked-image/source hashes in external evidence.
