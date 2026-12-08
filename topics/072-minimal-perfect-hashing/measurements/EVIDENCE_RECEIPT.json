@@ -1,0 +1,58 @@
+{
+  "source_commit": "1fd749066cf524a4429fd76d130849fa8c5286d3",
+  "source_archive_sha256": "9caae2b1f22c1e766a62e700bd58b02dd9c66d9ec350de39aac5c93911ea1430",
+  "source_files_sha256": {
+    "Cargo.toml": "ccc300ec140ced2a9d8e34c3bbb7bc674b2d471e5be71d4fd5cb25896baf5e00",
+    "benches/portfolio.rs": "29e89154b948e80b939893f1be41d7f2ca8b8ab52513a645cfa7cc96ee4ae8ab",
+    "build.sh": "6403a69f0feb548266b14ea76bccae1cb2df5cd061035f4e8f4f506538d9b22c",
+    "examples/slots.rs": "a7216aec2b41cfbc4b197e783602782ba63faea4807af5763417e1bb46e93046",
+    "run.py": "8ba17a0dd2edb7e890f465f02d1462804c7e52868df6155db5b6610481ad421f",
+    "src/lib.rs": "f3ff5c0d8f78224adc2c32295af24c0c12d950acca296f53b66d15d4c5df1b73",
+    "tests/contracts.rs": "73739cf63952380ae3fa60e7a2a27c9e5a8c027fc1030ec9a48b7b1f37a541f2"
+  },
+  "method": "fresh process, two appearances for every method order per cell",
+  "hosts": {
+    "arm": {
+      "hostname": "dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com",
+      "machine": "aarch64",
+      "kernel": "Linux dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com 6.12.115-140.213.amzn2023.aarch64 #1 SMP Fri Nov 27 01:40:47 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux",
+      "toolchain": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "run_id": "algorithms-072-exact.6QitWz0F",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-072/20261208/native/arm/evidence.tgz",
+      "archive_bytes": 3684650,
+      "archive_sha256": "252bf813e92dd923f8929a7d5c2b1feab3dc88fbcb74a1ec7f20684d76306ba0",
+      "archive_file_count": 16,
+      "member_manifest_sha256": "31a7f120996dbd06bd79400cb244376639eec3c6652c158ba1909da82505e826",
+      "replay_manifest_sha256": "d6a0250216944aff13491bb753176cc579ccb5b8e54ca4a95ca3d11eb9a6acc8",
+      "linked_image_sha256": "d634e359498413823a522476b7dc093b5304829ef2b34f6d312546bb10924422",
+      "records": {
+        "discard": 15,
+        "paired": 180,
+        "aa": 60
+      },
+      "individual_answers_checked": 523872,
+      "verified": true
+    },
+    "x86": {
+      "hostname": "dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com",
+      "machine": "x86_64",
+      "kernel": "Linux dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com 6.12.116-143.222.amzn2023.x86_64 #1 SMP PREEMPT_DYNAMIC Tue Dec  1 19:55:30 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "toolchain": "rustc 1.99.0 (b940084d7 2026-09-28)",
+      "run_id": "algorithms-072-exact.5MR4UReN",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-072/20261208/native/x86/evidence.tgz",
+      "archive_bytes": 3889158,
+      "archive_sha256": "3e480d8dac88501d653287dbef2aac7eae54b7d0e8cf65d5d58c2e8436642b95",
+      "archive_file_count": 16,
+      "member_manifest_sha256": "c685465d12b4b71ef04a9d31b14f2b8015982095df2b1aa0fe90edad379ff45e",
+      "replay_manifest_sha256": "edff65545f870e4bcc00df115cf7a38be51f7fcb72908eefab3c6309174ce5e6",
+      "linked_image_sha256": "7f4357d2954ec1c03053ed3d4da7c1404412411a5d56d6b654d43c15f679c765",
+      "records": {
+        "discard": 15,
+        "paired": 180,
+        "aa": 60
+      },
+      "individual_answers_checked": 523872,
+      "verified": true
+    }
+  }
+}
