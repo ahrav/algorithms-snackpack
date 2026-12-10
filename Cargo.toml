@@ -80,6 +80,7 @@ members = [
     "topics/068-static-range-minimum-queries",
     "topics/072-minimal-perfect-hashing",
     "topics/073-bounded-learned-sorted-indexes",
+    "topics/074-suffix-arrays-and-lcp",
 ]
 resolver = "3"
 
