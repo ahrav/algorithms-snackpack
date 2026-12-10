@@ -1,0 +1,56 @@
+{
+  "source_commit": "fbf6d1d60b5b1d1422ca1db7d19bb15741ca237a",
+  "source_archive_sha256": "a5d125ecbe2501fdc3545be57fa9e8d75f281fd7c66fdd8e1ce522a92569d6d3",
+  "runner_sha256": "5ab6e2e85ea07192390f2bd15254b56e98371acd3d2548c4fb4ae0f70c5301aa",
+  "source_files_sha256": {
+    "BENCHMARK.md": "bd5faf468447b091fbc8dba891ede81bb0c7a3cb4d4693312fca498f4db3071d",
+    "Cargo.toml": "fb828967721c2b3c1809984b9b7ef9f71b52cdfcf30b8662e9dc9549046fa758",
+    "README.md": "07b068ad960b31d2187775f10e4da6184f10aaffd77485a8d00c43b89aa08fe5",
+    "TEST_STRATEGY.md": "64c5513bbd72f11e12327de430e0710708ce4c0080b209a07088a74cc1d2ba8f",
+    "benches/portfolio.rs": "d3fc114ef30063ea8e5ab767063da7b893aad1c17980676ddca8bd6ae8574d2f",
+    "examples/banana.rs": "466257a26329bbb76c8ae9d5dc002d9b15cf064ca9faab322ceb94f7726eb57c",
+    "measurements/run.py": "68eb204a509713fb5ae085cbf89a8ebb89651e244326917ad253e41afdeccb62",
+    "src/lib.rs": "db21197b21b583133996c33d53eb1a8a8a7ff06b13062790854b24429fc4790f",
+    "tests/contracts.rs": "a060ce004b47c91eb04babc0f6e05e9444bec675c035bb3ee21e4c1049e063d1"
+  },
+  "hosts": {
+    "arm": {
+      "hostname": "dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com",
+      "architecture": "aarch64",
+      "kernel": "Linux dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com 6.12.115-140.213.amzn2023.aarch64 #1 SMP Fri Nov 27 01:40:47 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux",
+      "toolchain": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "target_flags": "--edition=2024 -C opt-level=3 -C target-cpu=native",
+      "run_id": "algorithms-074-exact.bECZ07j9",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-074/20261210/native/arm/evidence.tgz",
+      "archive_sha256": "9d9d130d8205a4af431ba378c8f1f15599fd221613ca89b28a4b7ebe5f170443",
+      "archive_bytes": 3742394,
+      "archive_file_count": 20,
+      "member_manifest_sha256": "4f7ca73b2345d2499a9897594d352992710ec5fe1246b289ffb616b28481d2f4",
+      "replay_manifest_sha256": "b1a1b7cb657d319f437c7acbed04e3bd13f21cc97b5c2dccb7df2516c6e6ff25",
+      "linked_image_sha256": "5e3bd5df2d3f626362532faf0b28db78fed2ef224a764a065e0ce49543c45927",
+      "verified": true,
+      "timed_processes": 504,
+      "discarded_processes": 42,
+      "exact_pattern_intervals_checked": 768
+    },
+    "x86": {
+      "hostname": "dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com",
+      "architecture": "x86_64",
+      "kernel": "Linux dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com 6.12.116-143.222.amzn2023.x86_64 #1 SMP PREEMPT_DYNAMIC Tue Dec  1 19:55:30 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "toolchain": "rustc 1.99.0 (b940084d7 2026-09-28)",
+      "target_flags": "--edition=2024 -C opt-level=3 -C target-cpu=native",
+      "run_id": "algorithms-074-exact.a1dshx9j",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-074/20261210/native/x86/evidence.tgz",
+      "archive_sha256": "4a05cb15ece5723030eb6c45c4d117ec0f539074ebb339f35a3edcac7c092115",
+      "archive_bytes": 4483428,
+      "archive_file_count": 20,
+      "member_manifest_sha256": "763c7b4f2779e0049e0666b69c4bea46ee4e64ab89ab5304214325070b827c21",
+      "replay_manifest_sha256": "b1a1b7cb657d319f437c7acbed04e3bd13f21cc97b5c2dccb7df2516c6e6ff25",
+      "linked_image_sha256": "37832c52070e0220f18551a7f7c373cc64075a59f3f1252f92cec2aa3dbc2047",
+      "verified": true,
+      "timed_processes": 504,
+      "discarded_processes": 42,
+      "exact_pattern_intervals_checked": 768
+    }
+  }
+}
