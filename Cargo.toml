@@ -79,6 +79,7 @@ members = [
     "topics/067-cumulative-resource-scheduling-and-edge-finding",
     "topics/068-static-range-minimum-queries",
     "topics/072-minimal-perfect-hashing",
+    "topics/074-suffix-arrays-and-lcp",
 ]
 resolver = "3"
 

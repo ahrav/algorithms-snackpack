@@ -131,6 +131,10 @@ name = "succinct-bitvector-rank-and-select"
 version = "0.1.0"
 
 [[package]]
+name = "suffix-arrays-and-lcp"
+version = "0.1.0"
+
+[[package]]
 name = "swisstable-metadata-filtering"
 version = "0.1.0"
 
