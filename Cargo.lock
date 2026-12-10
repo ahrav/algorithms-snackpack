@@ -19,6 +19,10 @@ name = "block-range-indexes-and-lossy-summaries"
 version = "0.1.0"
 
 [[package]]
+name = "bounded-learned-sorted-indexes"
+version = "0.1.0"
+
+[[package]]
 name = "concurrent-graph-marking"
 version = "0.1.0"
 
