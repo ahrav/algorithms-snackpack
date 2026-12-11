@@ -1,0 +1,16 @@
+[package]
+name = "topic-075-fm-index-and-backward-search"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+suffix-arrays-and-lcp = { path = "../074-suffix-arrays-and-lcp" }
+
+[lints]
+workspace = true
+
+[[bench]]
+name = "portfolio"
+harness = false

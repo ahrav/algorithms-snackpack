@@ -211,6 +211,13 @@ name = "topic-054-dynamic-programming"
 version = "0.1.0"
 
 [[package]]
+name = "topic-075-fm-index-and-backward-search"
+version = "0.1.0"
+dependencies = [
+ "suffix-arrays-and-lcp",
+]
+
+[[package]]
 name = "topic021-heaps-and-priority-queues"
 version = "0.1.0"
 
