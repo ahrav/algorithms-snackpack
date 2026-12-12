@@ -81,6 +81,7 @@ members = [
     "topics/072-minimal-perfect-hashing",
     "topics/073-bounded-learned-sorted-indexes",
     "topics/074-suffix-arrays-and-lcp",
+    "topics/075-fm-index-and-backward-search",
 ]
 resolver = "3"
 
