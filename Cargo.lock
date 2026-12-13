@@ -143,6 +143,10 @@ name = "suffix-arrays-and-lcp"
 version = "0.1.0"
 
 [[package]]
+name = "suffix-automata-and-substring-indexing"
+version = "0.1.0"
+
+[[package]]
 name = "swisstable-metadata-filtering"
 version = "0.1.0"
 
