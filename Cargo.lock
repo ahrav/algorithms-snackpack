@@ -91,6 +91,10 @@ name = "open-addressed-hash-tables"
 version = "0.1.0"
 
 [[package]]
+name = "palindromic-substrings-and-eertrees"
+version = "0.1.0"
+
+[[package]]
 name = "prefix-sums-and-scans"
 version = "0.1.0"
 
