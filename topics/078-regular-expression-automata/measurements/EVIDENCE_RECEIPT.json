@@ -1,0 +1,48 @@
+{
+  "frozen_source_commit": "7d70dcea272c45e30143e5d6e5c16f9b9973d442",
+  "frozen_archive_sha256": "5c367fe74414f900904899594ff39a5a3bd4d8e4062711e34922f002f75fb59d",
+  "timing_runner_sha256": "517756521551b728ab8f3e5e14705b9bd581860733c48db533a7b1bb7c973bd2",
+  "linked_figure_sha256": "2145f2c49374198a1201c6a2ecc03869b9772677186fc15335ead4d7fa6b750d",
+  "runs": [
+    {
+      "run_id": "20261214-topic078-arm",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-078/20261214/native/arm/evidence.tgz",
+      "archive_bytes": 4312234,
+      "archive_sha256": "349ea00bda1597261eb4052a3ed3e03d7b8d92a54aaaaa83771c79e60c67dd32",
+      "archive_members": 11,
+      "manifest_sha256": "855f70f89636a73fa8df07c93fb2e47b736a98b82b833f1795c94c12f81b4c49",
+      "summary_sha256": "215672e591fd845be5dd1a244de483b9dc8bdbe59bd789e10d12e2d38cf816fd",
+      "portfolio_sha256": "ab7703d877a9e1b69633dcd6c7ae180c2a0519ae288ce8a778d7cbc47d762150",
+      "environment_sha256": "10190f94b46d53a96da9be4dc33f39eb588e06b6b17f61af6edcd5d3ed126bc7",
+      "hostname": "dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com",
+      "kernel": "Linux dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com 6.12.120-145.219.amzn2023.aarch64 #1 SMP Thu Dec 10 05:07:14 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux",
+      "compiler": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "cpu": 0,
+      "model": "ARM part 0xd40, model 1",
+      "timed_processes": 1050,
+      "discard_processes": 105,
+      "verification_processes": 21,
+      "verification": "Verified transfer, archive contents, member hashes, contracts, operating order, medians and binary identity"
+    },
+    {
+      "run_id": "20261214-topic078-x86",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-078/20261214/native/x86/evidence.tgz",
+      "archive_bytes": 5129593,
+      "archive_sha256": "273f8593c12fd4b7da7863e8fb145515bdff297d5854fa747130b54aa9fc14af",
+      "archive_members": 11,
+      "manifest_sha256": "5d8d6b3e15f801159dd9fefd182d16378443aace0c30182b3552c7c3d0b94de1",
+      "summary_sha256": "8b5c18da9a1d049fb834882c35c7881c4af98555904fa0e6855f6ba26f8d9a1e",
+      "portfolio_sha256": "4919b083ae7ea3543348ca117b94b88a9ce87c257d102be47271ad1c4d7fbe27",
+      "environment_sha256": "60c9c50d0808c48680921f60f42592d874df9afffa0aec24d4db439c03dc0b0e",
+      "hostname": "dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com",
+      "kernel": "Linux dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com 6.12.120-145.219.amzn2023.x86_64 #1 SMP PREEMPT_DYNAMIC Thu Dec 10 05:07:06 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "compiler": "rustc 1.99.0 (b940084d7 2026-09-28)",
+      "cpu": 0,
+      "model": "Intel Xeon Platinum 8488C",
+      "timed_processes": 1050,
+      "discard_processes": 105,
+      "verification_processes": 21,
+      "verification": "Verified transfer, archive contents, member hashes, contracts, operating order, medians and binary identity"
+    }
+  ]
+}
