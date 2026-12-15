@@ -7,6 +7,7 @@ publish = false
 
 [workspace]
 members = [
+    "topics/079-erasure-coding-and-reconstruction",
     "topics/078-regular-expression-automata",
     "topics/077-suffix-automata-and-substring-indexing",
     "topics/076-palindromic-substrings-and-eertrees",
