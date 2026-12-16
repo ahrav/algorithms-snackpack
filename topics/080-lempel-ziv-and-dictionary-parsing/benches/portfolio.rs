@@ -33,6 +33,19 @@ fn hex(x: &[u8]) -> String {
 }
 fn main() {
     let a: Vec<String> = std::env::args().collect();
+    if a.len() < 6 {
+        for parser in [
+            Parser::Greedy,
+            Parser::Lazy,
+            Parser::Optimal,
+            Parser::Chain4,
+        ] {
+            let input = b"aaabaaaaaa";
+            let encoded = encode(input, parser);
+            assert_eq!(decode(&encoded.bytes, input.len()).unwrap(), input);
+        }
+        return;
+    }
     let name = &a[1];
     let shape = &a[2];
     let n: usize = a[3].parse().unwrap();
