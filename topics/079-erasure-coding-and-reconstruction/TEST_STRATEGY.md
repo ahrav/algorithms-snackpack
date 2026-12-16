@@ -19,6 +19,7 @@ The XOR test removes each individual shard and verifies exact rebuilding;
 two erasures must fail. Empty shards, wrong counts, checked dimension overflow
 and unequal lengths have explicit tests. Timed processes check kernel
 agreement and recovery before starting their timer.
+measurements/test_run.py checks runner attempt retention with stub processes.
 
 This is bounded evidence for these dimensions and inputs. It establishes
 neither hostile-metadata authentication nor correction of unlocated corruption.

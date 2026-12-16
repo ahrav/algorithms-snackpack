@@ -31,12 +31,21 @@ cover 65536 field products, independent interpolation, all 612 small masks
 under both kernels, XOR recovery and malformed input. Timed processes also
 check kernel equality and reconstruction outside the timing boundary.
 
-Frozen commit f243063bf36ae06ee4524a0c1c1ae3ae0db53bbe and all six transferred
-source/runner hashes match the [receipt](EVIDENCE_RECEIPT.json). Archive member,
-binary and source identities were verified locally. A separate reducer
+The [receipt](EVIDENCE_RECEIPT.json) hashes bind all six transferred source and
+runner files at frozen commit f243063bf36ae06ee4524a0c1c1ae3ae0db53bbe. Archive
+member, binary and source identities were verified locally. A separate reducer
 reconstructed every selection, median, range and control result from attempts.
 The full attempts, median absolute deviations, generated code and environment
 remain in the external native archives named in the receipt.
+
+The five other files are unchanged at HEAD. run.py at HEAD keeps the schedule,
+binary inputs and selection rule. The archived runs wrote attempts.json after a
+complete schedule. HEAD writes one flushed row per timed process to
+attempts.jsonl, with the invocation arguments and a status, and halts after a
+failed, timed-out or malformed row. A flushed row stays readable when the
+runner process stops on a running host. TOPIC_079_PROCESS_TIMEOUT_S replaces
+the 120-second limit, and environment.json records the limit used.
+measurements/test_run.py checks this behavior with stub processes.
 
 Both builds use edition 2024, optimization level 3 and target-cpu=native.
 Arm: dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com, aarch64, rustc 1.98.1.

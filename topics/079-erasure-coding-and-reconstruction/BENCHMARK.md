@@ -26,7 +26,11 @@ and each control ratio is within [0.8,1.25]. Otherwise retain unresolved.
 Report medians, ranges and median absolute deviations. These are descriptive
 finite-run selections with no population confidence claim. One planned look
 across 36 cells per host. Abort on contract failure, process failure or a
-120-second process timeout. Preserve failed attempts.
+120-second process timeout. Preserve failed attempts. The runner writes each
+timed process as a flushed row, then halts on a failed, timed-out or malformed
+row. A halted run is incomplete and supplies no selection. This runner rule was
+recorded after the two-host runs of source f243063, which completed all 840
+processes on each host.
 
 The arithmetic count and table byte count explain algorithmic differences.
 Retain disassembly. Hardware causes, peak resident memory, production codecs,

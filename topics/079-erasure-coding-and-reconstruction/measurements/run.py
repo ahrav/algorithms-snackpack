@@ -5,15 +5,16 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 out=Path(sys.argv[1]).resolve(); out.mkdir(exist_ok=False,parents=True)
 cpu=min(os.sched_getaffinity(0))
+TIMEOUT=float(os.environ.get('TOPIC_079_PROCESS_TIMEOUT_S',120))
 def command(args):
-    return subprocess.check_output(args,cwd=root,text=True,stderr=subprocess.STDOUT,timeout=120)
+    return subprocess.check_output(args,cwd=root,text=True,stderr=subprocess.STDOUT,timeout=TIMEOUT)
 flags=['--edition=2024','-C','opt-level=3','-C','target-cpu=native']
 files=['src/lib.rs','tests/contracts.rs','benches/portfolio.rs','examples/trace.rs','measurements/run.py','measurements/replay.sh']
 manifest={f:hashlib.sha256((root/f).read_bytes()).hexdigest() for f in files}
 (out/'source.json').write_text(json.dumps(manifest,indent=2)+'\n')
 environment={'hostname':platform.node(),'architecture':platform.machine(),'uname':platform.uname()._asdict(),
              'compiler':command(['rustc','--version','--verbose']),'lscpu':command(['lscpu']),
-             'available_cpus':sorted(os.sched_getaffinity(0)),'cpu':cpu,'flags':flags}
+             'available_cpus':sorted(os.sched_getaffinity(0)),'cpu':cpu,'flags':flags,'process_timeout_s':TIMEOUT}
 (out/'environment.json').write_text(json.dumps(environment,indent=2)+'\n')
 lib=out/'liberasure_coding_and_reconstruction.rlib'
 command(['rustc',*flags,'--crate-name','erasure_coding_and_reconstruction','--crate-type','rlib','src/lib.rs','-o',str(lib)])
@@ -25,10 +26,40 @@ for name,path in [('portfolio','benches/portfolio.rs'),('trace','examples/trace.
     command(['rustc',*flags,path,'--extern','erasure_coding_and_reconstruction='+str(lib),'-o',str(out/name)])
 (out/'trace.txt').write_text(command([str(out/'trace')]))
 (out/'disassembly.txt').write_text(command(['objdump','-d',str(out/'portfolio')]))
-attempts=[]; rows=[]
+log=(out/'attempts.jsonl').open('x')
+records=0
+rows=[]
+def text(captured):
+    return (captured or b'').decode(errors='replace')
 def run(mode,phase,k,r,b,shape,block,discard=False):
-    value=float(command(['taskset','-c',str(cpu),str(out/'portfolio'),mode,phase,str(k),str(r),str(b),shape]).strip())
-    attempts.append(dict(mode=mode,phase=phase,k=k,r=r,bytes=b,shape=shape,block=block,discard=discard,ns=value))
+    """Run one timed process and flush its attempt row before any failure halts the run."""
+    global records
+    args=['taskset','-c',str(cpu),str(out/'portfolio'),mode,phase,str(k),str(r),str(b),shape]
+    status='ok'
+    value=0.0
+    detail: dict
+    try:
+        output=text(subprocess.check_output(args,cwd=root,stderr=subprocess.STDOUT,timeout=TIMEOUT))
+    except subprocess.CalledProcessError as failed:
+        status='failed'
+        detail={'returncode':failed.returncode,'output':text(failed.output)}
+    except subprocess.TimeoutExpired as expired:
+        status='timeout'
+        detail={'timeout_s':TIMEOUT,'output':text(expired.output)}
+    else:
+        try:
+            value=float(output.strip())
+            detail={'ns':value}
+        except ValueError:
+            status='malformed'
+            detail={'output':output}
+    row={'mode':mode,'phase':phase,'k':k,'r':r,'bytes':b,'shape':shape,'block':block,'discard':discard,
+         'status':status,'args':args,**detail}
+    log.write(json.dumps(row)+'\n')
+    log.flush()
+    if status!='ok':
+        raise SystemExit('attempt '+status+'; retained in attempts.jsonl: '+json.dumps(row))
+    records+=1
     return value
 for k,r in [(3,2),(6,3)]:
  for b in [64,4096,65536]:
@@ -50,7 +81,6 @@ for k,r in [(3,2),(6,3)]:
    run('xor','warm',k,r,b,shape,-1,True)
    v=[run('xor','warm',k,r,b,shape,i) for i in range(6)]
    rows.append(dict(k=k,r=1,bytes=b,shape=shape,phase='xor-single-erasure',medians={'xor':statistics.median(v)},ranges={'xor':[min(v),max(v)]}))
-(out/'attempts.json').write_text(json.dumps(attempts)+'\n')
 (out/'summary.json').write_text(json.dumps(rows,indent=2)+'\n')
 (out/'binary.sha256').write_text(hashlib.sha256((out/'portfolio').read_bytes()).hexdigest()+'\n')
-print(json.dumps({'host':platform.node(),'records':len(attempts),'selections':len([v for v in rows if 'selection' in v])}))
+print(json.dumps({'host':platform.node(),'records':records,'selections':len([v for v in rows if 'selection' in v])}))
