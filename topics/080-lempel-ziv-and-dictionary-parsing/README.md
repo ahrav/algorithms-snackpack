@@ -22,8 +22,11 @@ as `[1, distance_low, distance_high, length]` (four bytes). Distance is little
 endian, 1..=64, and within the decoded prefix. Length is 3..=32. Copies may
 overlap. The decoder validates tags, token boundaries, history, length, and a
 caller-owned output cap. Allocation failure follows Rust's allocator policy.
-Callers own input-size and CPU budgets. A complete object also needs trusted
-length and integrity metadata. The stream alone accepts a valid shorter prefix.
+Callers own input-size and CPU budgets. The probe and comparison counters are
+`usize`. Optimal performs up to W*L=2048 comparisons per input byte, so a
+32-bit target holds the count for blocks below 2 MiB. A complete object also
+needs trusted length and integrity metadata. The stream alone accepts a valid
+shorter prefix.
 
 Running input: `aaabaaaaaa`. The table shows the same parse decision in order.
 
@@ -34,9 +37,8 @@ Running input: `aaabaaaaaa`. The table shows the same parse decision in order.
 | During lazy | `aaaba` then `aaaaa` | One literal, Copy(1,5) | 14 total |
 | After | `aaabaaaaaa` | Both streams reconstruct ten bytes | 16 or 14 |
 
-The matching rendered figure was inspected in the task output. Copy(1,5)
-repeatedly reads the newest byte. A single copy of a previously frozen slice
-would fail when the requested length exceeds the distance.
+Copy(1,5) repeatedly reads the newest byte. A single copy of a previously
+frozen slice would fail when the requested length exceeds the distance.
 
 ## Candidates and costs
 
@@ -62,10 +64,18 @@ For greedy on our example, C=2*4+4*2=16. Lazy and optimal give
 C=2*5+4*1=14. At position 4, a copy plus the remaining copy costs 8;
 one literal plus a five-byte copy costs 6. The common prefix costs 8.
 The loose O(nWL) product is 10*64*32=20480 steps for the example; actual
-loops shrink at block edges. Greedy also has O(nWL) worst-case time, with
-less visited-position work. Optimal uses O(n) cost/choice storage. Chain4
-uses O(n+4096) auxiliary storage and O(n + 4nL) worst-case search/build work.
-The encoded output is at most 2n bytes for these encoders.
+loops shrink at block edges. Optimal has O(nWL) worst-case time and O(n)
+cost/choice storage. Greedy has O(nW) worst-case time. A literal step compares
+at most three bytes per distance. A copy of M bytes compares at most M+1 bytes
+per distance and advances M positions. Comparisons therefore stay within 3nW.
+On the 4096-byte run, greedy made 259072 comparisons and optimal 8290304, a
+factor of L=32. Lazy scans the window a second time at a position with a
+match, and a deferred position is scanned again as the next current position:
+518144 comparisons on that run. Chain4 uses O(n+4096) auxiliary storage and
+O(n+4096) work: the 4096-entry table fill, n links, at most four probes per
+visited position and at most 12n comparisons. The table fill is the larger
+term for a 32-byte block. The encoded output is at most 2n bytes for these
+encoders.
 
 The cost optimality claim covers this fixed-token model. Dynamic entropy
 codes, literal runs, distance histories, external dictionaries, and streaming
@@ -79,15 +89,25 @@ cargo test -p topic-080-lempel-ziv
 cargo run -p topic-080-lempel-ziv --example trace
 cargo build --release -p topic-080-lempel-ziv --example portfolio
 python3 topics/080-lempel-ziv-and-dictionary-parsing/measurements/run.py \
-  --binary target/release/examples/portfolio --out /tmp/lz080-results
+  --binary target/release/examples/portfolio --out /tmp/lz080-results \
+  --flags='-C opt-level=3'
 ```
 
-The process runner requires Linux `taskset`. The exact native experiment uses
-`measurements/replay.sh`, including direct rustc native builds. Cargo's default
-release flags produce a different binary. Trace sizes are 16,14,14,16 for
-greedy,lazy,optimal,chain4. See BENCHMARK.md and measurements/README.md for
-measurements and selection. Choose optimal for minimum bytes under this model;
-choose a faster candidate only after checking its size and decode costs.
+The process runner requires Linux `taskset`. Its `--flags` value names the
+rustc flags that built the binary; the runner records it and queries the
+compiler configuration with it. The portfolio example reads five selectors:
+candidate (greedy, lazy, optimal, chain4), shape (random, run, trap, prefix),
+length, operation (encode; any other word times decode) and repetitions. The
+runner passes exactly these. The exact native experiment uses
+`measurements/replay.sh <fresh output directory>`, including direct rustc
+native builds. Cargo's default release flags produce a different binary.
+Trace sizes are 16,14,14,16 for greedy,lazy,optimal,chain4. See BENCHMARK.md
+and measurements/README.md for measurements and selection. Choose optimal for
+minimum bytes under this model; choose a faster encoder only after checking
+its size. Decode time in this campaign depends on the untimed validation
+encode of each process, so its decode rows rank process state, as
+measurements/README.md explains under "Decode selections on identical
+streams".
 
 ## Sources and revisit scope
 
