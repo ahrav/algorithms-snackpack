@@ -38,7 +38,9 @@ example. Encoding scales as rkB: six products and accumulations per example.
 The bit kernel performs eight bit steps per product. Tables precompute 256
 products per coefficient, using 256rk=1536 parity-table bytes in the example,
 plus containers. The plan can be reused. Reconstruction scales as k^3+k^2B,
-with example terms 27+9, plus copies and allocations. These are growth terms.
+with example terms 27+9, plus copies and allocations. Table reconstruction
+also builds k^2 tables on every call, 256k^2=2304 products in the example.
+Building a codec costs (k+r)k^2+k^3 products. These are growth terms.
 
 XOR has a single-erasure contract. The two Reed-Solomon kernels share the
 multiple-erasure contract. Choose between bit arithmetic and tables using
@@ -53,6 +55,11 @@ cargo test -p erasure-coding-and-reconstruction
 cargo run -p erasure-coding-and-reconstruction --example trace
 bash topics/079-erasure-coding-and-reconstruction/measurements/replay.sh result079
 ```
+
+`replay.sh` is the timing path. Its runner compiles benches/portfolio.rs with
+rustc and passes six selectors. `cargo bench --no-run` builds the same source.
+Plain `cargo bench -p erasure-coding-and-reconstruction` passes `--bench`
+alone, and the binary exits with an index panic at benches/portfolio.rs:11.
 
 The trace prints the encoded five shards and the recovered three. Results,
 host identities, dispersion and evidence limits are in

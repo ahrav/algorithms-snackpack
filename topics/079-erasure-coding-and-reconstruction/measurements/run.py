@@ -1,13 +1,26 @@
 #!/usr/bin/env python3
-import hashlib,itertools,json,os,platform,statistics,subprocess,sys
+import hashlib,itertools,json,math,os,platform,statistics,subprocess,sys
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
-out=Path(sys.argv[1]).resolve(); out.mkdir(exist_ok=False,parents=True)
+out=Path(sys.argv[1]).resolve()
 cpu=min(os.sched_getaffinity(0))
-TIMEOUT=float(os.environ.get('TOPIC_079_PROCESS_TIMEOUT_S',120))
+try:
+    TIMEOUT=float(os.environ.get('TOPIC_079_PROCESS_TIMEOUT_S',120))
+except ValueError:
+    TIMEOUT=math.nan
+if not 0<TIMEOUT<math.inf:
+    raise SystemExit('TOPIC_079_PROCESS_TIMEOUT_S must be a positive finite number of seconds')
+out.mkdir(exist_ok=False,parents=True)
+def text(captured):
+    return (captured or b'').decode(errors='replace')
 def command(args):
-    return subprocess.check_output(args,cwd=root,text=True,stderr=subprocess.STDOUT,timeout=TIMEOUT)
+    """Run one untimed process. A failure or timeout leaves its output in failure.json."""
+    try:
+        return text(subprocess.check_output(args,cwd=root,stderr=subprocess.STDOUT,timeout=TIMEOUT))
+    except (subprocess.CalledProcessError,subprocess.TimeoutExpired) as failed:
+        (out/'failure.json').write_text(json.dumps({'args':args,'error':str(failed),'output':text(failed.output)})+'\n')
+        raise
 flags=['--edition=2024','-C','opt-level=3','-C','target-cpu=native']
 files=['src/lib.rs','tests/contracts.rs','benches/portfolio.rs','examples/trace.rs','measurements/run.py','measurements/replay.sh']
 manifest={f:hashlib.sha256((root/f).read_bytes()).hexdigest() for f in files}
@@ -24,13 +37,12 @@ for name,path in [('unit','src/lib.rs'),('contracts','tests/contracts.rs')]:
     (out/(name+'.txt')).write_text(command([str(binary)]))
 for name,path in [('portfolio','benches/portfolio.rs'),('trace','examples/trace.rs')]:
     command(['rustc',*flags,path,'--extern','erasure_coding_and_reconstruction='+str(lib),'-o',str(out/name)])
+(out/'binary.sha256').write_text(hashlib.sha256((out/'portfolio').read_bytes()).hexdigest()+'\n')
 (out/'trace.txt').write_text(command([str(out/'trace')]))
 (out/'disassembly.txt').write_text(command(['objdump','-d',str(out/'portfolio')]))
 log=(out/'attempts.jsonl').open('x')
 records=0
 rows=[]
-def text(captured):
-    return (captured or b'').decode(errors='replace')
 def run(mode,phase,k,r,b,shape,block,discard=False):
     """Run one timed process and flush its attempt row before any failure halts the run."""
     global records
@@ -46,9 +58,14 @@ def run(mode,phase,k,r,b,shape,block,discard=False):
     except subprocess.TimeoutExpired as expired:
         status='timeout'
         detail={'timeout_s':TIMEOUT,'output':text(expired.output)}
+    except OSError as error:
+        status='failed'
+        detail={'error':str(error)}
     else:
         try:
             value=float(output.strip())
+            if not 0<value<math.inf:
+                raise ValueError(output)
             detail={'ns':value}
         except ValueError:
             status='malformed'
@@ -80,7 +97,7 @@ for k,r in [(3,2),(6,3)]:
                      control_ratios=control))
    run('xor','warm',k,r,b,shape,-1,True)
    v=[run('xor','warm',k,r,b,shape,i) for i in range(6)]
-   rows.append(dict(k=k,r=1,bytes=b,shape=shape,phase='xor-single-erasure',medians={'xor':statistics.median(v)},ranges={'xor':[min(v),max(v)]}))
+   rows.append(dict(k=k,r=1,bytes=b,shape=shape,phase='xor-single-erasure',medians={'xor':statistics.median(v)},ranges={'xor':[min(v),max(v)]},
+                    mad={'xor':statistics.median(abs(x-statistics.median(v)) for x in v)}))
 (out/'summary.json').write_text(json.dumps(rows,indent=2)+'\n')
-(out/'binary.sha256').write_text(hashlib.sha256((out/'portfolio').read_bytes()).hexdigest()+'\n')
 print(json.dumps({'host':platform.node(),'records':records,'selections':len([v for v in rows if 'selection' in v])}))
