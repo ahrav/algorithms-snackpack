@@ -51,6 +51,10 @@ name = "elias-fano-monotone-indexes"
 version = "0.1.0"
 
 [[package]]
+name = "erasure-coding-and-reconstruction"
+version = "0.1.0"
+
+[[package]]
 name = "fenwick-trees"
 version = "0.1.0"
 

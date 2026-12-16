@@ -55,3 +55,6 @@ jobs:
       - run: python3 benches/test_run.py
         working-directory: >-
           topics/062-inverted-file-vector-search-and-coarse-quantization
+      - run: python3 measurements/test_run.py
+        working-directory: >-
+          topics/079-erasure-coding-and-reconstruction
