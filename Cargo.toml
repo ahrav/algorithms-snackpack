@@ -7,6 +7,7 @@ publish = false
 
 [workspace]
 members = [
+    "topics/081-entropy-coding-and-normalized-models",
     "topics/080-lempel-ziv-and-dictionary-parsing",
     "topics/079-erasure-coding-and-reconstruction",
     "topics/078-regular-expression-automata",
