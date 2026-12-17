@@ -1,0 +1,1442 @@
+[
+  {
+    "n": 16,
+    "kind": "uniform",
+    "policy": "current",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "uniform",
+    "policy": "current",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "uniform",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "uniform",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "skew",
+    "policy": "current",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "skew",
+    "policy": "current",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "skew",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "skew",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "shift",
+    "policy": "current",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "shift",
+    "policy": "current",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "shift",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "shift",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "single",
+    "policy": "current",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "single",
+    "policy": "current",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "single",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "single",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "uniform",
+    "policy": "current",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "uniform",
+    "policy": "current",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "uniform",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "uniform",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "skew",
+    "policy": "current",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "skew",
+    "policy": "current",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "skew",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "huffman",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "skew",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "shift",
+    "policy": "current",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "shift",
+    "policy": "current",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "shift",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "huffman",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "huffman"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "shift",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "huffman"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "single",
+    "policy": "current",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "single",
+    "policy": "current",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "single",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "huffman",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "single",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "uniform",
+    "policy": "current",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "uniform",
+    "policy": "current",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "uniform",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "rans",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "uniform",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "skew",
+    "policy": "current",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "skew",
+    "policy": "current",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "skew",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "huffman",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "skew",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "shift",
+    "policy": "current",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "shift",
+    "policy": "current",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "shift",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "huffman",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "huffman"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "shift",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "huffman"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "single",
+    "policy": "current",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "single",
+    "policy": "current",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "single",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "huffman",
+    "compressed_selected": "huffman",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "single",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "arm",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "uniform",
+    "policy": "current",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "uniform",
+    "policy": "current",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "uniform",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "uniform",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "skew",
+    "policy": "current",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "skew",
+    "policy": "current",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "skew",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "skew",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "shift",
+    "policy": "current",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "shift",
+    "policy": "current",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "shift",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "shift",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "single",
+    "policy": "current",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "single",
+    "policy": "current",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "single",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "single",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "uniform",
+    "policy": "current",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "uniform",
+    "policy": "current",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "uniform",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "uniform",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "skew",
+    "policy": "current",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "skew",
+    "policy": "current",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "skew",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "skew",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "shift",
+    "policy": "current",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "shift",
+    "policy": "current",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "shift",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "huffman"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "shift",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "huffman"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "single",
+    "policy": "current",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "single",
+    "policy": "current",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "single",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 256,
+    "kind": "single",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "uniform",
+    "policy": "current",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "rans",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "uniform",
+    "policy": "current",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "uniform",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "rans",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "uniform",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "packed"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "skew",
+    "policy": "current",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "skew",
+    "policy": "current",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "skew",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "skew",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "shift",
+    "policy": "current",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "shift",
+    "policy": "current",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "shift",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "huffman"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "shift",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "huffman"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "single",
+    "policy": "current",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "packed",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "single",
+    "policy": "current",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "single",
+    "policy": "stale",
+    "phase": "encode",
+    "host": "x86",
+    "aa_pass": true,
+    "all_observed": "raw",
+    "all_selected": "raw",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  },
+  {
+    "n": 4096,
+    "kind": "single",
+    "policy": "stale",
+    "phase": "decode",
+    "host": "x86",
+    "aa_pass": false,
+    "all_observed": "raw",
+    "all_selected": "unresolved",
+    "compressed_observed": "packed",
+    "compressed_selected": "unresolved",
+    "size_winners": [
+      "rans"
+    ]
+  }
+]
