@@ -1,0 +1,62 @@
+{
+  "source_commit": "75da91d05f5c1508afc664b5b89fe5b0c8948dc3",
+  "source_archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-081/20261217/source-75da91d.tar",
+  "source_archive_sha256": "a321f3592f110f9dfbf7da4f11aeee97980c69b49c0f939c2d05068e5c91b4a8",
+  "verification": "archives, every member hash, source and binary manifests, all process orders, vector and workload oracle checks passed",
+  "hosts": [
+    {
+      "host": "arm",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-081/20261217/arm-native.tar.gz",
+      "sha256": "7d75a952544c726cf862f1a5b836a402eefe968ea48e4e8842976c1285665a7f",
+      "bytes": 4936881,
+      "files": 22,
+      "source_manifest_sha256": "67f97538df84cc223836b4ab45fb95c6f99097967880dac9a7d95f0a3501db1a",
+      "hostname": "dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com",
+      "uname": [
+        "Linux",
+        "dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com",
+        "6.12.120-145.219.amzn2023.aarch64",
+        "#1 SMP Thu Dec 10 05:07:14 UTC 2026",
+        "aarch64",
+        "aarch64"
+      ],
+      "compiler": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: aarch64-unknown-linux-gnu\nrelease: 1.98.1\nLLVM version: 22.1.8\n",
+      "flags": "-O -C target-cpu=native --edition=2024",
+      "affinity": 0,
+      "available_cpu_count": 64,
+      "binary_sha256": "00334cdea40138fe6f635bbd14512177fa4dca9aa439ea365745215bbe9a8da5",
+      "processes": 4032,
+      "measured": 3456,
+      "warmup": 576,
+      "independent_vectors": 13650,
+      "workload_frames": 144
+    },
+    {
+      "host": "x86",
+      "archive": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-081/20261217/x86-native.tar.gz",
+      "sha256": "89ecddfa2742060f85e61348e6c22efdb6742458081025d7d58096ea234d7edb",
+      "bytes": 5893965,
+      "files": 22,
+      "source_manifest_sha256": "67f97538df84cc223836b4ab45fb95c6f99097967880dac9a7d95f0a3501db1a",
+      "hostname": "dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com",
+      "uname": [
+        "Linux",
+        "dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com",
+        "6.12.120-145.219.amzn2023.x86_64",
+        "#1 SMP PREEMPT_DYNAMIC Thu Dec 10 05:07:06 UTC 2026",
+        "x86_64",
+        "x86_64"
+      ],
+      "compiler": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1\n",
+      "flags": "-O -C target-cpu=native --edition=2024",
+      "affinity": 0,
+      "available_cpu_count": 192,
+      "binary_sha256": "0135b9b55ba77aadc468c1cecfe80eebeb9afa955af1ea8028508096a38aad59",
+      "processes": 4032,
+      "measured": 3456,
+      "warmup": 576,
+      "independent_vectors": 13650,
+      "workload_frames": 144
+    }
+  ]
+}

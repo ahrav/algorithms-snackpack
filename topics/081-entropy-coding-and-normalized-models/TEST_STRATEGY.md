@@ -26,7 +26,7 @@ interleaving/state boundaries, adaptive model synchronization and fuzz campaigns
 
 | Test | Claim and plausible violation | Observation and independent comparator | Smallest discriminator |
 |---|---|---|---|
-| exact_model_and_canonical_vector | Normalization sum/ties and canonical ordering; equal-weight merges can reorder codes | Exact frequencies, code tuples, 28-bit header and literal four payload bytes | Counts [8,4,2,2] |
+| exact_model_and_canonical_vector | Normalization sum/ties and canonical ordering; equal-weight merges can reorder codes | Exact frequencies, code tuples, 28-bit payload length and literal four payload bytes | Counts [8,4,2,2] |
 | exhaustive_small_blocks_and_model_invariants | Positive model, total 256, original order; reverse rANS traversal can invert output | Exact byte equality after every complete frame; separate Python decode adds independence | Source [0,1] |
 | malformed_boundaries_and_limits | Allocate only within cap, reject wrong model/padding/trailing data; permissive padding or ignored final state can accept malformed input | Exact Error variants for named errors; every truncation must fail; source bytes stay immutable | One Huffman symbol plus a nonzero padding bit |
 | sampled_corrupt_inputs_stay_bounded | Corrupt header/payload can panic or exceed output/alphabet limits | Return value checked for length and symbol domain; Rust bounds enforce indexing | Changed declared length with caller cap eight |
