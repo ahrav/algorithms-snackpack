@@ -1,0 +1,48 @@
+{
+  "source": "372b22ad5da5cd9d320a52fb09af35441120b032",
+  "source_tar_sha256": "8904794f0fa0e870429c4eeef437be812d19a106c8916641dd3347aa1c511449",
+  "archives": {
+    "arm": {
+      "run_id": "topic082-native.VePuCxZx",
+      "path": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-082/20261218/arm.tar.gz",
+      "sha256": "0d7fb8f520ab6b7b994a3496ffe2c874d2f434641a21807d58cd9bd7b525fdf5",
+      "bytes": 4280653,
+      "member_count": 13,
+      "manifest_sha256": "99fac76d1ad454627fd83517562df4ea7ad7b115504aa5b12b845188531d2b86",
+      "linked_image_sha256": "61f1080f343b43d94ada55784ec80cfb309b2b609b4f43c35cd761ce7d103af1",
+      "environment_sha256": "e68f60e3188fcd360bd3f5cebd72e8507a428764e42240cc54426f9d25658a15",
+      "host": "dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com",
+      "kernel": "Linux dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com 6.12.120-145.219.amzn2023.aarch64 #1 SMP Thu Dec 10 05:07:14 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux",
+      "compiler": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "logical_cpu": 2,
+      "processes": 1152,
+      "verified": "all file hashes, frozen source, image, schedule, outputs and reduction"
+    },
+    "x86": {
+      "run_id": "topic082-native.0ZqVJGUu",
+      "path": "/Users/ahrav/.codex-amazon/automations/algorithms-daily-curriculum/evidence/topic-082/20261218/x86.tar.gz",
+      "sha256": "7751aaf1b38581218750fa8ad163ac50530ef8f15d6b595efb9489cb8561d584",
+      "bytes": 5112342,
+      "member_count": 13,
+      "manifest_sha256": "7cdc1d3b604940aa0e7c192de73c0dc923a42a175931dbb27f09cba410e00513",
+      "linked_image_sha256": "144e65c708a40c19cd926ed867a5be6fba9cd29ef71837963ed37a8711321963",
+      "environment_sha256": "26a743e116e1ad46369968a71a378f9d79e09f45006c139b9b2915b92c23ca00",
+      "host": "dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com",
+      "kernel": "Linux dev-dsk-ahrav-2c-32182091.us-west-2.amazon.com 6.12.120-145.219.amzn2023.x86_64 #1 SMP PREEMPT_DYNAMIC Thu Dec 10 05:07:06 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "compiler": "rustc 1.99.0 (b940084d7 2026-09-28)",
+      "logical_cpu": 2,
+      "processes": 1152,
+      "verified": "all file hashes, frozen source, image, schedule, outputs and reduction"
+    }
+  },
+  "source_files": {
+    "BENCHMARK.md": "62812f65c2c1212ee0265683a2efa11a94bfc8f02212c95d9dd1868b4d39fce0",
+    "Cargo.toml": "6cc0c86dbb6dcee0308f3f586f8d18ebd4ad904bc138f5278ca24497723613de",
+    "benches/paths.rs": "fb995a16633090ddf5d96d57d01f1e5d63fec0c2964ec09ab323fb1f72c4d9e6",
+    "examples/trace.rs": "1f8e2f9c80e57b2a73b1c72308f4576f078c7642d7d42c2b2958d49050437829",
+    "measurements/native.sh": "c9bd1f63ae955ce7ff443597a8293a3d05a4453f59134914019d4e56a3c31e77",
+    "measurements/run.py": "c82b9b6dfa1bbbad8a4074d2505d739f723eca01119ba367526e284b51fbf9f5",
+    "src/lib.rs": "5eca3d53ffa154f1fa1e082d84519463173d16b9b809961256abe15c1c2ee7ec",
+    "tests/contracts.rs": "17aba68a10d334ab6f6d63da7173b90c7467d8671835fb3f35000a76fbee85b4"
+  }
+}
