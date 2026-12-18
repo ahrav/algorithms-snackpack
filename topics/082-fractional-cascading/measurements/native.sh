@@ -9,7 +9,7 @@ flags=(--edition=2024 -C opt-level=3 -C target-cpu=native -D warnings)
     hostname; uname -a; lscpu; head -26 /proc/cpuinfo; grep Cpus_allowed_list /proc/self/status
     rustc -Vv; cargo -V; python3 -V
     echo "${flags[@]}"; rustc "${flags[@]}" --print cfg
-    taskset -c "$cpu" taskset -pc 0
+    taskset -c "$cpu" python3 -c 'import os; print("Pinned CPUs", sorted(os.sched_getaffinity(0)))'
 } > "$dest/environment"
 rustc "${flags[@]}" --crate-name topic_082 --crate-type lib src/lib.rs -o "$dest/libtopic_082.rlib"
 flags+=(--extern "topic_082=$dest/libtopic_082.rlib")
