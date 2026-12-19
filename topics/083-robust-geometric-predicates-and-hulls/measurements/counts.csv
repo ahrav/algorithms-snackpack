@@ -1,0 +1,13 @@
+triples,op,shape,turn_ties,hull_tests,hull_ties,corners
+8,turn,cloud,0,82,0,8
+256,turn,cloud,0,3043,0,19
+4096,turn,cloud,0,49123,0,22
+4096,turn,mix,991,45019,0,28
+4096,turn,near,3968,24572,16381,3
+4096,turn,line,4096,16382,16382,2
+8,hull,cloud,0,82,0,8
+256,hull,cloud,0,3043,0,19
+4096,hull,cloud,0,49123,0,22
+4096,hull,mix,991,45019,0,28
+4096,hull,near,3968,24572,16381,3
+4096,hull,line,4096,16382,16382,2
