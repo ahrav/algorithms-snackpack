@@ -1,0 +1,23 @@
+set -euo pipefail
+mkdir "$1"
+out=$(cd "$1" && pwd)
+export RUSTUP_TOOLCHAIN=1.99.0
+cpu=$(python3 -c 'import os; print(min(os.sched_getaffinity(0)))')
+flags=(--edition=2024 -O -C target-cpu=native)
+{
+  hostname; uname -a; lscpu; grep Cpus_allowed_list /proc/self/status
+  echo "CPU $cpu"; rustc -Vv; rustc --print cfg -C target-cpu=native
+  cc --version; python3 -V; printf '%s\n' "${flags[*]}"
+} > "$out/environment"
+rustc "${flags[@]}" --crate-name topic_084 --crate-type lib src/lib.rs -o "$out/libtopic_084.rlib"
+link=(--extern "topic_084=$out/libtopic_084.rlib")
+rustc "${flags[@]}" "${link[@]}" --test tests/agreement.rs -o "$out/tests"
+"$out/tests" > "$out/tests.log"
+rustc "${flags[@]}" examples/crossing.rs -o "$out/demo"
+"$out/demo" > "$out/demo.log"
+rustc "${flags[@]}" "${link[@]}" benches/paths.rs -o "$out/paths"
+cc -Wall -Wextra -Werror -fPIC -O2 -c measurements/alloc.c -o "$out/alloc.o"
+rustc "${flags[@]}" "${link[@]}" benches/paths.rs -C link-arg="$out/alloc.o" \
+  -C link-arg=-Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc -o "$out/profile"
+objdump -Cd "$out/paths" > "$out/disassembly"
+taskset -c "$cpu" python3 measurements/run.py "$out"

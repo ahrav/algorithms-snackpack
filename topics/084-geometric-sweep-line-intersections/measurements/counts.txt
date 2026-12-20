@@ -1,0 +1,71 @@
+short 16 pairs 0 120 0 0 0
+spans 0 0 0 0 0
+sweep 0 0 32 1 0
+
+short 128 pairs 0 8128 0 0 0
+spans 0 0 0 0 0
+sweep 0 0 256 1 0
+
+short 512 pairs 0 130816 0 0 0
+spans 0 0 0 0 0
+sweep 0 0 1024 1 0
+
+short 2048 pairs 0 2096128 0 0 0
+spans 0 0 0 0 0
+sweep 0 0 4096 1 0
+
+wide 16 pairs 0 120 0 0 0
+spans 0 120 0 0 0
+sweep 0 15 32 16 0
+
+wide 128 pairs 0 8128 0 0 0
+spans 0 8128 0 0 0
+sweep 0 127 256 128 0
+
+wide 512 pairs 0 130816 0 0 0
+spans 0 130816 0 0 0
+sweep 0 511 1024 512 0
+
+wide 2048 pairs 0 2096128 0 0 0
+spans 0 2096128 0 0 0
+sweep 0 2047 4096 2048 0
+
+cluster 16 pairs 56 120 0 0 0
+spans 56 120 0 0 0
+sweep 56 17 34 16 56
+
+cluster 128 pairs 448 8128 0 0 0
+spans 448 8128 0 0 0
+sweep 448 157 272 128 448
+
+cluster 512 pairs 1792 130816 0 0 0
+spans 1792 130816 0 0 0
+sweep 1792 637 1088 512 1792
+
+cluster 2048 pairs 7168 2096128 0 0 0
+spans 7168 2096128 0 0 0
+sweep 7168 2557 4352 2048 7168
+
+fan 16 pairs 120 120 0 0 0
+spans 120 120 0 0 0
+sweep 120 15 33 16 120
+
+fan 128 pairs 8128 8128 0 0 0
+spans 8128 8128 0 0 0
+sweep 8128 127 257 128 8128
+
+fan 512 pairs 130816 130816 0 0 0
+spans 130816 130816 0 0 0
+sweep 130816 511 1025 512 130816
+
+dense 16 pairs 120 120 0 0 0
+spans 120 120 0 0 0
+sweep 120 239 152 16 120
+
+dense 64 pairs 2016 2016 0 0 0
+spans 2016 2016 0 0 0
+sweep 2016 4031 2144 64 2016
+
+dense 160 pairs 12720 12720 0 0 0
+spans 12720 12720 0 0 0
+sweep 12720 25439 13040 160 12720
