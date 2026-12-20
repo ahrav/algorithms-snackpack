@@ -16,7 +16,7 @@ rustc "${flags[@]}" "${link[@]}" --test tests/agreement.rs -o "$out/tests"
 rustc "${flags[@]}" examples/crossing.rs -o "$out/demo"
 "$out/demo" > "$out/demo.log"
 rustc "${flags[@]}" "${link[@]}" benches/paths.rs -o "$out/paths"
-cc -Wall -Wextra -Werror -O2 -c measurements/alloc.c -o "$out/alloc.o"
+cc -Wall -Wextra -Werror -fPIC -O2 -c measurements/alloc.c -o "$out/alloc.o"
 rustc "${flags[@]}" "${link[@]}" benches/paths.rs -C link-arg="$out/alloc.o" \
   -C link-arg=-Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc -o "$out/profile"
 objdump -Cd "$out/paths" > "$out/disassembly"
