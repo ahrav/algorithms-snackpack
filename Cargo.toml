@@ -8,6 +8,7 @@ publish = false
 [workspace]
 members = [
     "topics/086-exact-spatial-nearest-neighbors",
+    "topics/085-delaunay-triangulation-and-voronoi",
     "topics/084-geometric-sweep-line-intersections",
     "topics/083-robust-geometric-predicates-and-hulls",
     "topics/082-fractional-cascading",

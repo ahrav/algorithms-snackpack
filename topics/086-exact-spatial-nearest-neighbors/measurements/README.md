@@ -1,7 +1,8 @@
 # Measurements
 
 Frozen commit 19fada794db3f4e3ef070199f32dcddf74fb4230 includes the plan,
-source and runner. The receipt records external archive paths, host names,
+source and runner. The receipt records archive paths relative to the
+external evidence store, host aliases, kernel text without the host name,
 hashes and compiler identity. Both Linux runs used logical CPU 0, Rust
 1.99.0, edition 2024, -O and -C target-cpu=native. Arm had 64 CPUs,
 part 0xd40 r1p1, kernel 6.12.120-145.219. Intel Xeon Platinum 8488C had
