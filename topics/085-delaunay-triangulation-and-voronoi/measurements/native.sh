@@ -28,4 +28,5 @@ cc -Wall -Wextra -Werror -fPIC -O2 -c measurements/alloc.c -o "$out/alloc.o"
 rustc "${flags[@]}" "${link[@]}" benches/paths.rs -C link-arg="$out/alloc.o" \
   -C link-arg=-Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc -o "$out/profile"
 objdump -Cd "$out/paths" > "$out/disassembly"
-taskset -c "$cpu" python3 -B measurements/run.py "$out" | tee "$out/summary"
+summary=$(taskset -c "$cpu" python3 -B measurements/run.py "$out")
+printf '%s\n' "$summary" | tee "$out/summary"

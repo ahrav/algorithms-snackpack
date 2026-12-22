@@ -23,8 +23,9 @@ Required topic files:
 - `measurements/EVIDENCE_RECEIPT.json`: when a benchmark runs, the external
   archive path, archive hash, size, member count, run IDs, manifest hashes,
   linked-image hash, environment identity, and verification state. New receipts
-  name each host by an alias and give archive paths relative to the evidence
-  store. The archived environment file holds the full host identity;
+  name each host by an alias, omit the host name from kernel text and give
+  archive paths relative to the evidence store. The archived environment file
+  holds the full host identity;
 - `TEST_STRATEGY.md`: the required test-strategy and invariant-test-audit records.
 
 Keep full lesson transcripts in the task chat. Repository prose should be short,

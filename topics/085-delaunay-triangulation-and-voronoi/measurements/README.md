@@ -97,24 +97,27 @@ on time is unmeasured.
 
 ## Files at HEAD and at the measured commit
 
-src/lib.rs, benches/paths.rs and alloc.c, the inputs of the measured and
-profiled programs, are byte-identical to ac13413 at HEAD. BENCHMARK.md,
-Cargo.toml and the recorded text files are unchanged too. A rebuild on the Arm
-host with native.sh at HEAD has the receipt's linked_image_sha256 and
-profile_sha256, and its counts equal counts.txt. These files differ from the
+src/lib.rs, benches/paths.rs and measurements/alloc.c, the inputs of the
+measured and profiled programs, are byte-identical to ac13413 at HEAD, and so
+are BENCHMARK.md and Cargo.toml. The recorded text files came from that
+campaign, were first committed in 8bc70b2 and are unchanged since. A rebuild
+on the Arm host with native.sh at HEAD has the receipt's linked_image_sha256
+and profile_sha256, and its counts equal counts.txt. These files differ from the
 archived ones, and `git show ac13413:<path> | sha256sum`, run from the topic
 directory with `./` before the path, reproduces the archived hashes:
 
 - tests/agreement.rs and TEST_STRATEGY.md add cases and the executed mutations.
 - examples/trace.rs calls the library incircle function in place of a copy.
-- run.py checks every child's output, records the reason for a failed attempt,
-  stops at the first failure and refuses a directory that holds earlier results.
-- analyze.py validates every row before it prints. The checks of both scripts
-  raise errors in every Python mode.
-- native.sh checks its argument, resolves the output path from the caller's
-  directory, links the trace against the library and saves the summary.
+- measurements/run.py checks every child's output, records the reason for a
+  failed attempt, stops at the first failure and refuses a directory that holds
+  earlier results.
+- measurements/analyze.py validates every row before it prints. The checks of
+  both scripts raise errors in every Python mode.
+- measurements/native.sh checks its argument, resolves the output path from the
+  caller's directory, links the trace against the library and saves the summary
+  of a complete run.
 
-test_run.py checks these scripts with stub processes.
+measurements/test_run.py checks these scripts with stub processes.
 
 ## Next measured revision
 
@@ -128,5 +131,5 @@ for new timings, counts and allocation logs on both hosts.
 - benches/paths.rs: fail on a wrong argument count except for Cargo's probe,
   check the mode and shape before generating input, reject a zero count in time
   mode and compute the grid width once.
-- alloc.c: count successful calls only, check the calloc product, report
-  realloc calls separately and wrap the aligned allocation functions.
+- measurements/alloc.c: count successful calls only, check the calloc product,
+  report realloc calls separately and wrap the aligned allocation functions.

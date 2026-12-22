@@ -26,9 +26,9 @@ def run(root, attempts, mode, shape,n, arm,count, least):
         return values
     except (OSError, subprocess.SubprocessError, ValueError) as error:
         reason=f'failed: {error}'
-        stderr=getattr(error,'stderr',None)
-        if stderr:
-            reason+=f' stderr {stderr!a}'
+        for stream in ['stdout','stderr']:
+            if getattr(error,stream,None):
+                reason+=f' {stream} {getattr(error,stream)!a}'
         print(reason,file=attempts,flush=True)
         sys.exit(f'{reason}\nkept in {root/"attempts"}: {" ".join(cmd)}')
 
@@ -40,16 +40,19 @@ def main():
     cpus=os.sched_getaffinity(0)
     if len(cpus)!=1:
         sys.exit(f'run.py needs exactly one allowed CPU and has {len(cpus)}; start it with taskset -c CPU')
-    # Exclusive creation stops a second run here, before it changes a file.
+    # Check every name first, so a refused run changes no file.
+    earlier=[name for name in ['attempts','checks','profiles','samples','affinity'] if (root/name).exists()]
+    if earlier:
+        sys.exit(f'{root} holds earlier results: {" ".join(earlier)}')
     with (root/'attempts').open('x') as attempts, (root/'checks').open('x') as checks, \
             (root/'profiles').open('x') as profiles, (root/'samples').open('x') as samples:
         (root/'affinity').write_text(str(cpus)+'\n')
         for shape,n in CELLS:
             for arm in ARMS:
-                print(shape,n,arm,*run(root,attempts,'check',shape,n,arm,1,[1,1,1]), file=checks)
+                print(shape,n,arm,*run(root,attempts,'check',shape,n,arm,1,[1,1,1]), file=checks,flush=True)
                 a=run(root,attempts,'profile',shape,n,arm,0,[0,0])
                 b=run(root,attempts,'profile',shape,n,arm,1,a)
-                print(shape,n,arm,*a,*b,b[0]-a[0],b[1]-a[1],file=profiles)
+                print(shape,n,arm,*a,*b,b[0]-a[0],b[1]-a[1],file=profiles,flush=True)
         for row in schedule():
             shape,n,_,arm,count=row
             print(*row,*run(root,attempts,'time',shape,n,arm,count,[1,1]),file=samples,flush=True)

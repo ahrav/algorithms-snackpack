@@ -11,7 +11,6 @@ Run from anywhere: python3 topics/085-delaunay-triangulation-and-voronoi/measure
 """
 import hashlib
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -107,6 +106,10 @@ class Stubbed(unittest.TestCase):
 
 
 class Runner(Stubbed):
+    def commands(self, calls):
+        """The attempts line of each child call: the program path and its arguments."""
+        return [f"{self.out / ('profile' if c.startswith('profile') else 'paths')} {c}" for c in calls]
+
     def assert_stopped(self, at, reason, result):
         """Call `at` failed: the attempt is kept, earlier rows are kept and no later child started."""
         status, stdout, stderr = result
@@ -115,7 +118,7 @@ class Runner(Stubbed):
         expected = child_arguments()[:at]
         self.assertEqual(self.started(), expected, "a child started after the refused one")
         *commands, last = self.lines("attempts")
-        self.assertEqual([line.split(" ", 1)[1] for line in commands], expected)
+        self.assertEqual(commands, self.commands(expected))
         self.assertTrue(last.startswith("failed: "), last)
         self.assertIn(reason, last)
         self.assertIn(last, stderr)
@@ -134,8 +137,7 @@ class Runner(Stubbed):
                 expected = child_arguments()
                 self.assertEqual(len(expected), 540)
                 self.assertEqual(self.started(), expected)
-                programs = [self.out / ("profile" if c.startswith("profile") else "paths") for c in expected]
-                self.assertEqual(self.lines("attempts"), [f"{p} {c}" for p, c in zip(programs, expected)])
+                self.assertEqual(self.lines("attempts"), self.commands(expected))
                 self.assertEqual(self.lines("checks")[:5], [
                     "line 4 direct 20 5 10", "line 4 copy 20 5 10", "line 4 cached 20 5 10",
                     "line 4 shuffle 20 5 10", "line 64 direct 4160 5 130"])
@@ -173,6 +175,7 @@ class Runner(Stubbed):
             (112, "echo 1_000 1000; exit 0", "2 integers"),
             (112, "printf '1000\\n1000\\n'; exit 0", "2 integers"),
             (112, "printf '\\377 1000\\n'; exit 0", "2 integers"),
+            (112, "printf '\\331\\242 1000\\n'; exit 0", "2 integers"),  # U+0662, a non-ASCII digit
         ]
         for at, do, reason in cases:
             for python in MODES:
@@ -181,7 +184,7 @@ class Runner(Stubbed):
                     self.assert_stopped(at, reason, self.script("run.py", self.out, python=python, at=at, do=do))
 
     def test_nonzero_exit_stops_the_run_and_keeps_its_error_output(self):
-        good = {1: "echo 20 5 10", 5: "echo 7 70 >&2", 112: "echo 1000 1000"}
+        good = {1: "echo 20 5 10", 5: "echo 7 70; echo 7 70 >&2", 112: "echo 1000 1000"}
         for at, output in good.items():
             for python in MODES:
                 with self.subTest(at=at, python=python):
@@ -189,6 +192,7 @@ class Runner(Stubbed):
                     do = f"{output}; echo stub panic >&2; exit 3"
                     self.assert_stopped(at, "exit status 3", self.script("run.py", self.out, python=python, at=at, do=do))
                     self.assertIn("stub panic", self.lines("attempts")[-1])
+                    self.assertIn(" stdout ", self.lines("attempts")[-1])
 
     def test_timeout_stops_the_run(self):
         # The limit is a module constant, so this launcher shortens it before it calls main.
@@ -224,19 +228,21 @@ class Runner(Stubbed):
                 status, stdout, stderr = self.script("run.py", self.out)
                 self.assertNotEqual(status, 0)
                 self.assertEqual(stdout, "")
-                self.assertIn("FileExistsError", stderr)
+                self.assertIn("earlier results: attempts", stderr)
                 self.assertEqual(self.files(), before)
                 self.assertEqual(self.started(), started)
 
     def test_each_earlier_file_stops_the_run_before_any_child(self):
-        for name in ["attempts", "checks", "profiles", "samples"]:
+        for name in ["attempts", "checks", "profiles", "samples", "affinity"]:
             with self.subTest(name=name):
                 self.fresh()
                 (self.out / name).write_text("earlier run\n")
-                status, _, stderr = self.script("run.py", self.out)
+                before = self.files()
+                status, stdout, stderr = self.script("run.py", self.out)
                 self.assertNotEqual(status, 0)
-                self.assertIn("FileExistsError", stderr)
-                self.assertEqual(self.lines(name), ["earlier run"])
+                self.assertEqual(stdout, "")
+                self.assertIn(f"earlier results: {name}", stderr)
+                self.assertEqual(self.files(), before)
                 self.assertEqual(self.started(), [])
 
     def test_wrong_argument_count_is_a_usage_error(self):
@@ -290,6 +296,7 @@ class Analyzer(Stubbed):
             "truncated file": (301, good[:300]),
             "empty file": (1, []),
             "extra row": (433, good + [good[-1]]),
+            "non-ASCII digit": (432, good[:-1] + [[*good[-1][:6], "\u0662"]]),
             "swapped pair": (201, good[:200] + [second, first] + good[202:]),
         }
         for name, (number, rows) in cases.items():
@@ -328,7 +335,6 @@ class Native(Stubbed):
         decoy = self.scratch / "decoy"
         for argument in arguments:
             (decoy / argument).mkdir(parents=True)
-            self.addCleanup(shutil.rmtree, HERE.parent / argument, ignore_errors=True)
         self.out = self.scratch / (arguments[0] if arguments else "none")
         result = self.execute(["bash", str(HERE / "native.sh"), *arguments], CDPATH=str(decoy),
                               PATH=f"{stubs}{os.pathsep}{os.environ['PATH']}",
@@ -355,6 +361,7 @@ class Native(Stubbed):
         self.assertNotEqual(status, 0)
         self.assertEqual(stdout, "")
         self.assertIn("exit status 3", stderr)
+        self.assertFalse((self.out / "summary").exists(), "a failed run left a summary")
         self.assertEqual(self.started(), child_arguments()[:4])
 
     def test_wrong_argument_count_is_a_usage_error(self):
@@ -364,7 +371,8 @@ class Native(Stubbed):
                 status, stdout, stderr = self.native(*arguments)
                 self.assertEqual((status, stdout), (2, ""))
                 self.assertTrue(stderr.startswith("usage: "), stderr)
-                self.assertFalse(self.out.exists())
+                for argument in arguments:
+                    self.assertFalse((self.scratch / argument).exists())
                 self.assertFalse((self.scratch / "tools").exists(), "a build tool started")
 
 
