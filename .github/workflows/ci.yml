@@ -61,3 +61,6 @@ jobs:
       - run: python3 measurements/test_run.py
         working-directory: >-
           topics/080-lempel-ziv-and-dictionary-parsing
+      - run: python3 measurements/test_run.py
+        working-directory: >-
+          topics/085-delaunay-triangulation-and-voronoi
