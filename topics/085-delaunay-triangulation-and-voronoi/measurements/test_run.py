@@ -249,10 +249,12 @@ class Runner(Stubbed):
                 target = self.scratch / "target"
                 (self.out / name).symlink_to(target)
                 before = sorted(os.listdir(self.out))
-                status, _, stderr = self.script("run.py", self.out)
+                status, stdout, stderr = self.script("run.py", self.out)
                 self.assertNotEqual(status, 0)
+                self.assertEqual(stdout, "")
                 self.assertIn(f"earlier results: {name}", stderr)
                 self.assertEqual(sorted(os.listdir(self.out)), before)
+                self.assertEqual(os.readlink(self.out / name), str(target))
                 self.assertFalse(target.exists())
                 self.assertEqual(self.started(), [])
 
