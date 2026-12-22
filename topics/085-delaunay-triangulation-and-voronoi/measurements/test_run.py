@@ -244,6 +244,17 @@ class Runner(Stubbed):
                 self.assertIn(f"earlier results: {name}", stderr)
                 self.assertEqual(self.files(), before)
                 self.assertEqual(self.started(), [])
+            with self.subTest(name=name, dangling_link=True):
+                self.fresh()
+                target = self.scratch / "target"
+                (self.out / name).symlink_to(target)
+                before = sorted(os.listdir(self.out))
+                status, _, stderr = self.script("run.py", self.out)
+                self.assertNotEqual(status, 0)
+                self.assertIn(f"earlier results: {name}", stderr)
+                self.assertEqual(sorted(os.listdir(self.out)), before)
+                self.assertFalse(target.exists())
+                self.assertEqual(self.started(), [])
 
     def test_wrong_argument_count_is_a_usage_error(self):
         before = self.files()

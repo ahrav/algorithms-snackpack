@@ -41,7 +41,7 @@ def main():
     if len(cpus)!=1:
         sys.exit(f'run.py needs exactly one allowed CPU and has {len(cpus)}; start it with taskset -c CPU')
     # Check every name first, so a refused run changes no file.
-    earlier=[name for name in ['attempts','checks','profiles','samples','affinity'] if (root/name).exists()]
+    earlier=[name for name in ['attempts','checks','profiles','samples','affinity'] if os.path.lexists(root/name)]
     if earlier:
         sys.exit(f'{root} holds earlier results: {" ".join(earlier)}')
     with (root/'attempts').open('x') as attempts, (root/'checks').open('x') as checks, \
