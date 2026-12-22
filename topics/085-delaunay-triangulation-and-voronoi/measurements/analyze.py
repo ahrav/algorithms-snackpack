@@ -22,24 +22,42 @@ def schedule():
                     yield [shape,str(n),str(4*cycle+shift),arm,str(SIZES[n])]
 
 
+def integers(fields, least):
+    """Return one integer per bound in least, or None unless every field is a decimal integer at or above its bound."""
+    if len(fields)==len(least) and all(f.isascii() and f.isdigit() for f in fields):
+        values = [int(f) for f in fields]
+        if all(v>=low for v,low in zip(values,least)):
+            return values
+    return None
+
+
 def faster(x,y):
+    if len(x)!=12 or len(y)!=12:
+        raise ValueError(f'paired series have {len(x)} and {len(y)} entries, expected 12 each')
     ratios = [a/b for a,b in zip(x,y)]
     return statistics.median(ratios) <= 0.90 and sum(r<1 for r in ratios)>=10
 
 
-def reduce_samples(root):
+def read_samples(root):
+    """Return the rows of a complete run. Raise ValueError at the first row that is missing, extra or malformed."""
     rows = [line.split() for line in (root/'samples').read_text().splitlines()]
-    assert [r[:5] for r in rows] == list(schedule())
+    pairs = itertools.zip_longest(rows, schedule(), fillvalue=[])
+    for number,(row,expected) in enumerate(pairs, 1):
+        if row[:5]!=expected or integers(row[5:],[1,1]) is None:
+            raise ValueError(f'samples row {number} is {row}, expected {expected} and two positive integers')
+    return rows
+
+
+def reduce_samples(root):
+    rows = read_samples(root)
     print('shape n phase direct copy cached shuffle (ns median[IQR]) decision')
     for shape,n in CELLS:
         for phase in ['first','warm']:
             series = {k:[] for k in ARMS}
             for s,size,block,k,count,cold,hot in rows:
                 if (s,int(size))==(shape,n):
-                    assert int(block)==len(series[k]) and min(int(cold),int(hot))>0
                     series[k].append(int(cold) if phase=='first' else int(hot)/int(count))
             def cell(a):
-                assert len(a)==12
                 l,mid,h=statistics.quantiles(a, n=4, method='inclusive')
                 return f'{mid:.0f}[{h-l:.0f}]'
             x,y = series['direct'],series['copy']
@@ -52,4 +70,6 @@ def reduce_samples(root):
 
 
 if __name__=='__main__':
+    if len(sys.argv)!=2:
+        sys.exit('usage: analyze.py OUTPUT_DIRECTORY')
     reduce_samples(Path(sys.argv[1]))

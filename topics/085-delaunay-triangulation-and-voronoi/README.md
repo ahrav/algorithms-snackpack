@@ -42,12 +42,17 @@ boundary. Use the public center function to recover dual vertices.
 
 Direct translates each triangle to the new site. Cached stores the
 coefficients of its circle relative to its first vertex. Shuffle uses
-the same coefficients after permuting the sorted insertion order.
+the same coefficients after permuting the sorted insertion order. The
+permutation is fixed and reproducible, and it is not a uniform draw. See
+[measurements](measurements/README.md#the-fixed-permutation).
 Every i16 difference has magnitude below 2^16. Each squared norm or
 cross product is below 2^33 in magnitude. Three products sum to less
-than 2^68 in magnitude. In the independent center calculation, each
-numerator is below 2^49 and the denominator below 2^34. Scaled distance
-squares sum to less than 2^101. Signed 128-bit operations suffice.
+than 2^68 in magnitude. A cached circle's two linear coefficients stay
+below 2^50 and its area coefficient below 2^33. Its test compares a sum
+below 2^67 with a product below 2^66. In the independent center
+calculation, each numerator is below 2^49 and the denominator below 2^34.
+Scaled distance squares sum to less than 2^101. Signed 128-bit operations
+suffice.
 
 Each insertion adds two faces. With m interior points the scan performs
 m(m+1) tests, including 2 when m is 1. A cavity of r removed faces
@@ -68,9 +73,9 @@ cargo test -p topic-085
 
 Expect AC +120, two -120 results after the flip, and zero for a square.
 See [measurements](measurements/README.md) for the three-way comparison.
-Choose shuffled cached insertion for the tested larger grids. Direct
-keeps less per-face state and won one small line case. Other decisions
-remain workload dependent.
+Choose cached insertion in this fixed shuffled order for the tested larger
+grids. Direct keeps less per-face state and won one small line case. Other
+decisions remain workload dependent.
 
 ## Sources
 
