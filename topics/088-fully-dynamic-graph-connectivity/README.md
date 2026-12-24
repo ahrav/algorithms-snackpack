@@ -8,7 +8,7 @@ Cut BF next and the graph splits.
 ```sh
 cargo run -p topic-088 --example cut
 cargo test -p topic-088
-cargo bench -p topic-088 --bench replay -- internal check all
+cargo test --release -p topic-088 --bench replay -- internal check all
 ```
 
 The example prints true then false. The check command verifies both replays
