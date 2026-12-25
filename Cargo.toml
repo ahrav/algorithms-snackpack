@@ -7,6 +7,7 @@ publish = false
 
 [workspace]
 members = [
+    "topics/089-heavy-light-tree-path-queries",
     "topics/088-fully-dynamic-graph-connectivity",
     "topics/087-minimum-spanning-forests",
     "topics/086-exact-spatial-nearest-neighbors",

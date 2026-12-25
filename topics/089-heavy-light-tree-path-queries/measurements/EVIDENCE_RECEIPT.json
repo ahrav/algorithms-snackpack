@@ -1,0 +1,102 @@
+{
+  "source": "1c1dd92e1ed528d6067e3f8431f7360143b2a94f",
+  "source_tar_sha256": "5f3a3631f9c448e29f22d3190ab351e3ce0723118973138925777dca742c42fe",
+  "source_files": {
+    "BENCHMARK.md": "e520013232999c0218d6d38a309c9dbbe4e68b1fb821d7df945221d70dbf6c9c",
+    "Cargo.toml": "97eb36852155dd4099ef8073abd757fc17ad4d43daac22cb8e72622ed3599b2c",
+    "benches/replay.rs": "210d310f842be2396e996cba60221979d0c45732d4982a2d0608694183ddc8c1",
+    "examples/path.rs": "b7571b43daaacd4d6355634ae55f7816a38b9803280a2155643d328177e407a9",
+    "measurements/native.sh": "1c903d28a5831192278d2d059c6b22d0c96af2af22aafb092e842b4f0e061f25",
+    "measurements/reduce.py": "62bae2a19b87cc187cd50b327bb73ebdfb69e2c8ceaf7a4fc62f00438f0dcfdf",
+    "measurements/run.py": "52c2f367642d62e83b3c6fd431d50b7fd140584973bd842aeafc64ef1d9b516a",
+    "src/lib.rs": "7b08e63bec2cf8a5416a9b4e792dfdb5e9c4bef7b465e7c5961c4056f26da21f",
+    "tests/path.rs": "52390faa9f1fde0d5b88928723a644b36fa6e4f5be746729ac33c70e40645083"
+  },
+  "archives": {
+    "arm": {
+      "run_id": "topic089-native.0RdSUt05",
+      "path": "topic-089/20261225/arm.tar.gz",
+      "sha256": "d086d6f77c81658b94d5dced4899851c65d97a8b5ee45e2f1115fd97b94961bb",
+      "bytes": 4291249,
+      "member_count": 13,
+      "manifest_sha256": "ba8df6dc3a930c0b5d8bba37c9768e9480cb02cd2a74deda518f00578c11c4b4",
+      "linked_image_sha256": "c02be905d9e9c6f6c4ba0d35140859c10c30c6af8ae6b9f46067cb4126c36c07",
+      "profile_sha256": "ebbb9d0361581aceb93a3759be85e5c5c64bf873a98c0610645f93833d52c19a",
+      "environment_sha256": "8434baac31408bd661922f7836e14fecc80e0bf5308e362720ab0c901076a352",
+      "host": "arm",
+      "kernel": "Linux 6.12.120-145.219.amzn2023.aarch64 #1 SMP Thu Dec 10 05:07:14 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux",
+      "compiler": "rustc 1.99.0 (b940084d7 2026-09-28)",
+      "logical_cpu": 0,
+      "processes": 1440,
+      "verified": "all file hashes, source, binary, tests, assignment and independent decisions"
+    },
+    "x86": {
+      "run_id": "topic089-native.Fi7N2xOF",
+      "path": "topic-089/20261225/x86.tar.gz",
+      "sha256": "cb4e13cc595f9ec1370440559f90663d1f7d75270c3ac36710fd617989a8303b",
+      "bytes": 5145121,
+      "member_count": 13,
+      "manifest_sha256": "e269a4ac26856fdb271d11c92b9fde80def02460bd2e1a6e09af26d38e5533fb",
+      "linked_image_sha256": "fa29851ef53f80263b003ac96ecf74fc07f30c8165e9e5042a64b935335496a8",
+      "profile_sha256": "5ad1564527e46121950b32e36864276e03a2f601c3ec3fade6f42a6d4b9d5f6a",
+      "environment_sha256": "6cfea3317a695f4da2dd93cfdcdf1c418197797cf5bd15341db67b8a10c1d649",
+      "host": "x86",
+      "kernel": "Linux 6.12.120-145.220.amzn2023.x86_64 #1 SMP PREEMPT_DYNAMIC Thu Dec 17 13:50:46 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "compiler": "rustc 1.99.0 (b940084d7 2026-09-28)",
+      "logical_cpu": 0,
+      "processes": 1440,
+      "verified": "all file hashes, source, binary, tests, assignment and independent decisions"
+    }
+  },
+  "documentation_replay": {
+    "source": "daa0825e658e6a9270852b8f596415b9768e14a1",
+    "source_tar_sha256": "88c32b39a305e6927b8bdf84a5b2a09a1d522875ee074a34f83af278c4cb22c7",
+    "source_files": {
+      "BENCHMARK.md": "e520013232999c0218d6d38a309c9dbbe4e68b1fb821d7df945221d70dbf6c9c",
+      "Cargo.toml": "97eb36852155dd4099ef8073abd757fc17ad4d43daac22cb8e72622ed3599b2c",
+      "benches/replay.rs": "210d310f842be2396e996cba60221979d0c45732d4982a2d0608694183ddc8c1",
+      "examples/path.rs": "b7571b43daaacd4d6355634ae55f7816a38b9803280a2155643d328177e407a9",
+      "measurements/native.sh": "1c903d28a5831192278d2d059c6b22d0c96af2af22aafb092e842b4f0e061f25",
+      "measurements/reduce.py": "62bae2a19b87cc187cd50b327bb73ebdfb69e2c8ceaf7a4fc62f00438f0dcfdf",
+      "measurements/run.py": "52c2f367642d62e83b3c6fd431d50b7fd140584973bd842aeafc64ef1d9b516a",
+      "src/lib.rs": "910e34bb72b00e9a62ab934435538233fef870aab09d71376e1f38e2c487d052",
+      "tests/path.rs": "52390faa9f1fde0d5b88928723a644b36fa6e4f5be746729ac33c70e40645083"
+    },
+    "archives": {
+      "arm": {
+        "run_id": "topic089-native.jrdZIpeE",
+        "path": "topic-089/20261225/corrected/arm.tar.gz",
+        "sha256": "4451a7c55299fb2a95ce4a2387037318a739a8de0b2a94e401a42f80fe4a5b02",
+        "bytes": 4289428,
+        "member_count": 13,
+        "manifest_sha256": "04f0623a7d9b77363ceadca95abea37efd3abc7cad4b13168e8fea7d423d2607",
+        "linked_image_sha256": "c02be905d9e9c6f6c4ba0d35140859c10c30c6af8ae6b9f46067cb4126c36c07",
+        "profile_sha256": "a968057fa99431126737744ddd0878b9029a0bfb9fa87ac5022da7f437e188d9",
+        "environment_sha256": "8434baac31408bd661922f7836e14fecc80e0bf5308e362720ab0c901076a352",
+        "host": "arm",
+        "kernel": "Linux 6.12.120-145.219.amzn2023.aarch64 #1 SMP Thu Dec 10 05:07:14 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux",
+        "compiler": "rustc 1.99.0 (b940084d7 2026-09-28)",
+        "logical_cpu": 0,
+        "processes": 1440,
+        "verified": "all file hashes, source, binary, tests, assignment and independent decisions"
+      },
+      "x86": {
+        "run_id": "topic089-native.p7vtIk4Q",
+        "path": "topic-089/20261225/corrected/x86.tar.gz",
+        "sha256": "0736e1c38d90a6b6eec5b4ff5c7cf3de7ec1984422381ba6f2634a8ef61b25bd",
+        "bytes": 5144998,
+        "member_count": 13,
+        "manifest_sha256": "84f8c965d9476bb1ef66f515b16454fae9d0415a782e66d6b8953e5b4eedf990",
+        "linked_image_sha256": "fa29851ef53f80263b003ac96ecf74fc07f30c8165e9e5042a64b935335496a8",
+        "profile_sha256": "95c53372fc79fb002b1bf235ed64633dc9f1c7a0e9d6f2c600cda319b9352006",
+        "environment_sha256": "6cfea3317a695f4da2dd93cfdcdf1c418197797cf5bd15341db67b8a10c1d649",
+        "host": "x86",
+        "kernel": "Linux 6.12.120-145.220.amzn2023.x86_64 #1 SMP PREEMPT_DYNAMIC Thu Dec 17 13:50:46 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+        "compiler": "rustc 1.99.0 (b940084d7 2026-09-28)",
+        "logical_cpu": 0,
+        "processes": 1440,
+        "verified": "all file hashes, source, binary, tests, assignment and independent decisions"
+      }
+    }
+  }
+}
