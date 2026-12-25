@@ -71,7 +71,8 @@ all results and unresolved comparisons.
 cargo run -p topic-089 --example path
 cargo test -p topic-089
 cargo bench -p topic-089 --bench replay -- chain check all
-bash topics/089-heavy-light-tree-path-queries/measurements/native.sh /tmp/path089-$(date +%s)
+cd topics/089-heavy-light-tree-path-queries
+bash measurements/native.sh /tmp/path089-$(date +%s)
 ```
 
 The final command needs Linux, Rust 1.99.0 through rustup, Python 3.9
