@@ -216,7 +216,7 @@ pub struct Paths {
 
 impl Paths {
     /// Return `None` for empty input, a length mismatch, a root other than
-    /// parent[0] = 0 or any non-root whose parent index is at least its own.
+    /// `parent[0] = 0` or any non-root whose parent index is at least its own.
     #[must_use]
     pub fn new(parent: &[usize], values: &[Map], method: Method) -> Option<Self> {
         if values.len() != parent.len() || parent.first() != Some(&0) {
