@@ -39,7 +39,19 @@ the same auxiliary tree. For separate components it remains parentless.
 To cut, require the first endpoint as the second's left child with no
 intervening right subtree. Push reversal flags before testing orientation.
 
-All three use linear space in the vertex count n. Walk and Parents take
+With n vertices, Parents and LinkCut use linear space. Walk has at most
+2(n−1) live neighbor entries for n ≥ 1. Its retained capacity can grow
+quadratically because [Rust vectors keep their allocation after removals](https://doc.rust-lang.org/std/vec/struct.Vec.html#guarantees).
+
+To reproduce this, start with 256 isolated vertices. For each hub in order,
+link each other vertex to it as a leaf, then cut those edges in the same
+order. Call `bytes()` after each star is gone. Every neighbor list has held
+255 entries by the end. On both tested hosts Walk retained 18,496 bytes
+after the first star and 532,576 after the last. Parents finished at 4,096
+and LinkCut at 14,368. These are vector capacities in bytes, excluding
+allocator metadata. This separate check measures storage only.
+
+Walk and Parents take
 O(n) worst-case time. On a chain built by appending one vertex at a time,
 Parents checks successive ancestor chains of lengths 1 through n−1.
 For 4096 vertices that is 8,386,560 vertex visits. LinkCut costs O(log n)
