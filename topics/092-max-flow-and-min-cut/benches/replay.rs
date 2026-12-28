@@ -57,7 +57,8 @@ fn graph(name: &str) -> (usize, Vec<Edge>) {
 }
 
 fn main() {
-    let args: Vec<_> = env::args().skip(1).collect();
+    // Cargo appends --bench to custom benchmark invocations.
+    let args: Vec<_> = env::args().skip(1).filter(|arg| arg != "--bench").collect();
     let Some(name) = args.first() else {
         return;
     };
