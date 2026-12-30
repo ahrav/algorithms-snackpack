@@ -7,6 +7,7 @@ publish = false
 
 [workspace]
 members = [
+    "topics/094-min-cost-flow-and-weighted-assignment",
     "topics/093-bipartite-cardinality-matching",
     "topics/092-max-flow-and-min-cut",
     "topics/091-offline-range-queries-with-mo-order",
