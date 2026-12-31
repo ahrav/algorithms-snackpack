@@ -73,9 +73,12 @@ n recursive levels and has superpolynomial worst-case time.
 ```sh
 cargo run -p topic-095 --example pairs
 cargo test -p topic-095
-cargo bench -p topic-095 --bench replay -- 6 nested Seed 1024
+binary=$(cargo build --release -p topic-095 --bench replay --message-format=json |
+  python3 -c 'import json,sys; print(next(r["executable"] for r in map(json.loads,sys.stdin) if r.get("executable")))')
+"$binary" 6 nested Seed 1024
 ```
 
 Expect pairs (0,2), (1,4), (3,5), two contractions and one nested
-contraction. The benchmark prints pair count, calls, visits, contractions,
+contraction. Run the built executable directly. Cargo bench adds an extra
+flag to the four arguments expected by the native runner. The benchmark prints pair count, calls, visits, contractions,
 nested contractions, first nanoseconds and batch nanoseconds.
