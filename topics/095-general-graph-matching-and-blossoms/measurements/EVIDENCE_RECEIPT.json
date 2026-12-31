@@ -1,0 +1,51 @@
+{
+  "source": "434718e30b10c7e02dd1f68b6171f4ab8a99159f",
+  "source_tar_sha256": "cd72bac4ef08212397f12c913849f5c98da46256185eaf3962d60046f52ce551",
+  "source_files": {
+    "BENCHMARK.md": "c59a320dbcac46b783e1c4bfc2271e66739ad4f2b32f9617bbfa4acfafbb2b24",
+    "Cargo.toml": "c4b316a224499fce7a7a3ddaec01488ddd2212a9ff1e1da4b47fe9ec7aff12e9",
+    "benches/replay.rs": "6db085a92529ad5417935e1904d654eefdc56c4b95ede1f806e0a2bf8a95ee6f",
+    "examples/pairs.rs": "b5417dcc1bbad18110d49b5f2322c271c1536da4d5eeef7d8a2fccdab5029643",
+    "measurements/native.sh": "abb3b625c35f0ce4092059e191bc0b6e459626c85c7b046fbc710a27340dd8aa",
+    "measurements/reduce.py": "4894fa166ef62fb99dfd66b0c7c1a16f84d27d67c67577512c706d914d9a5a19",
+    "measurements/run.py": "a74667a48c578ef8932aa434b487c72fa78c701e8ce3651040b41d0591ca26c5",
+    "src/lib.rs": "fec65705aa63a27d2bfa9d2a4eac9047b6ccbb7026290cbde5a9ad8f65f216d6",
+    "tests/contracts.rs": "127bea9c91474fc3a2bceadcb13ee3ba7a08d9327b44d95de6f40c4654ac6306"
+  },
+  "archives": {
+    "arm": {
+      "run_id": "topic095-native.AYK9V2JC",
+      "path": "topic-095/20261231/arm.tar.gz",
+      "sha256": "02c2bcdc6cf8876d4ab6c75a998bf9068ceefe48f374b634d3e38126368bcd40",
+      "bytes": 4207724,
+      "member_count": 13,
+      "manifest_sha256": "f8182751e1da688e2ed669ac477804f9dc5bf04825e03191ad1afea4406f3dd5",
+      "linked_image_sha256": "25a12b1ab8e9a217f5f7b18a7d752e9c390365a8dcf80045f9d9a2cde3dd1634",
+      "profile_sha256": "092c596cc22c4c0cfe98b8543bc18940e7ff2a3a3029916df7af4bcd2e556978",
+      "environment_sha256": "94446df3f053f210b608d35b2f4de9c3f868dc074bceac3e75e2a1103bdf59ab",
+      "host": "arm",
+      "kernel": "Linux 6.12.120-145.220.amzn2023.aarch64 #1 SMP Thu Dec 17 13:51:02 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux",
+      "compiler": "rustc 1.93.0 (254b59607 2026-01-19)",
+      "logical_cpu": 0,
+      "processes": 240,
+      "verified": "archive, manifest, source tree, binaries, tests, balance, paired decisions and ranges"
+    },
+    "x86": {
+      "run_id": "topic095-native.m9MgJZY0",
+      "path": "topic-095/20261231/x86.tar.gz",
+      "sha256": "63d53527d681bad2e96efbdddd1e77e08b1691528bf026ceb8957c3ce43dc675",
+      "bytes": 4922221,
+      "member_count": 13,
+      "manifest_sha256": "44c63907cd0503bbe12a89f887d3fabbedddf5198962f759a27377f7c2810100",
+      "linked_image_sha256": "a6522a909249df14a42d14540d072cbdea29176b11aa49151b09ce0930945bb8",
+      "profile_sha256": "09958c695f4ce8bbc6e33239beb842e1beb6aed791c45c85fe41d9e2281f8d09",
+      "environment_sha256": "76631c2dd7aeffd8e413b70d3650c0fe864c892ae07f4966ee478782545f6009",
+      "host": "x86",
+      "kernel": "Linux 6.12.120-145.220.amzn2023.x86_64 #1 SMP PREEMPT_DYNAMIC Thu Dec 17 13:50:46 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "compiler": "rustc 1.93.0 (254b59607 2026-01-19)",
+      "logical_cpu": 0,
+      "processes": 240,
+      "verified": "archive, manifest, source tree, binaries, tests, balance, paired decisions and ranges"
+    }
+  }
+}
