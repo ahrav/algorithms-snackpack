@@ -18,7 +18,7 @@ compiler+=(--extern "topic_096=$out/libtopic_096.rlib")
 "${compiler[@]}" benches/replay.rs -o "$out/replay"
 objdump -Cd "$out/replay" > "$out/code"
 export PYTHONDONTWRITEBYTECODE=1
-cc -O2 -Wall -Wextra -Werror -c measurements/alloc.c -o "$out/alloc.o"
+cc -fPIC -O2 -Wall -Wextra -Werror -c measurements/alloc.c -o "$out/alloc.o"
 "${compiler[@]}" benches/replay.rs -C "link-arg=$out/alloc.o" \
     -C link-arg=-Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc -o "$out/probe"
 for tag in D ID Sep; do
